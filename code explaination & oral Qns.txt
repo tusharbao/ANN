@@ -1,0 +1,5452 @@
+1.'''# NumPy library ko import kar rahe hai
+# NumPy ka use mathematical operations aur arrays handle karne ke liye hota hai
+# Neural network aur machine learning me NumPy bahut important library hai
+
+import numpy as np
+
+
+# matplotlib.pyplot library ko import kar rahe hai
+# Iska use graphs aur plots draw karne ke liye hota hai
+# "mp" ek short name (alias) diya gaya hai taaki baar-baar pura naam na likhna pade
+
+import matplotlib.pyplot as mp
+
+
+# ==========================================================
+#               SIGMOID ACTIVATION FUNCTION
+# ==========================================================
+
+# "def" keyword function banane ke liye use hota hai
+# Yaha hum sigmoid naam ka function bana rahe hai
+
+# Sigmoid function neural network me use hota hai
+# Ye kisi bhi input value ko 0 aur 1 ke bich convert karta hai
+
+# Example:
+# Agar input bahut bada positive ho → output near 1
+# Agar input bahut bada negative ho → output near 0
+
+# Formula:
+# 1 / (1 + e^-x)
+
+def sigmoid(x):
+
+
+    # np.exp(-x)
+    # exp() exponential value calculate karta hai
+    # e^-x ka matlab exponential power
+
+    # 1 + np.exp(-x)
+    # Formula ka denominator part
+
+    # 1 / (...)
+    # Final sigmoid output calculate kar raha hai
+
+    a = 1 / (1 + np.exp(-x))
+
+
+    # return keyword function ka output wapas bhejne ke liye use hota hai
+
+    return a
+
+
+# ==========================================================
+#           HYPERBOLIC TANGENT FUNCTION (tanh)
+# ==========================================================
+
+# tanh activation function define kar rahe hai
+
+# tanh ka output range:
+# -1 se +1
+
+# Ye sigmoid jaisa hi hai lekin zero centered hota hai
+# Isliye training kabhi-kabhi better hoti hai
+
+def tanhh(x):
+
+
+    # np.tanh(x)
+    # NumPy ka built-in tanh function use kar rahe hai
+
+    return np.tanh(x)
+
+
+# ==========================================================
+#                   ReLU FUNCTION
+# ==========================================================
+
+# ReLU = Rectified Linear Unit
+
+# Ye deep learning me sabse popular activation function hai
+
+# Rule:
+# Agar input negative hai → output = 0
+# Agar input positive hai → same value return karega
+
+# Example:
+# Input = -5 → Output = 0
+# Input = 7 → Output = 7
+
+def relu(x):
+
+
+    # np.maximum(0, x)
+
+    # maximum() function 2 values compare karta hai
+
+    # Agar x negative hai:
+    # maximum(0, negative) = 0
+
+    # Agar x positive hai:
+    # maximum(0, positive) = positive value
+
+    return np.maximum(0, x)
+
+
+# ==========================================================
+#               INPUT VALUES CREATE KARNA
+# ==========================================================
+
+# np.linspace(start, stop, number)
+
+# -10 = starting value
+# 10 = ending value
+# 20 = total values
+
+# Ye -10 se +10 tak 20 equally spaced values create karega
+
+# Example:
+# [-10, -8.9, -7.8, ..., 10]
+
+x = np.linspace(-10, 10, 20)
+
+
+# ==========================================================
+#           ACTIVATION FUNCTION OUTPUT CALCULATE
+# ==========================================================
+
+# sigmoid(x)
+# x ki har value ke liye sigmoid output calculate karega
+
+y = sigmoid(x)
+
+
+# tanhh(x)
+# x ki har value ke liye tanh output calculate karega
+
+y1 = tanhh(x)
+
+
+# relu(x)
+# x ki har value ke liye ReLU output calculate karega
+
+y2 = relu(x)
+
+
+# ==========================================================
+#               CREATE MAIN FIGURE
+# ==========================================================
+
+# figure() ek main plotting window create karta hai
+
+# figsize=(15,10)
+
+# 15 = width
+# 10 = height
+
+# Figure jitna bada hoga graph utna clearly dikhega
+
+mp.figure(figsize=(15,10))
+
+
+# title() graph ka heading set karta hai
+
+# "Activation Function" = title text
+
+# color="red"
+# Title red color me show hoga
+
+# fontsize=20
+# Title ka font size bada hoga
+
+mp.title(
+    "Activation Function",
+    color="red",
+    fontsize=20
+)
+
+
+# ==========================================================
+#                   SIGMOID GRAPH
+# ==========================================================
+
+# subplot(rows, columns, position)
+
+# 2 rows
+# 2 columns
+# 1st position
+
+# Matlab total 4 graph positions me se first position use kar rahe hai
+
+mp.subplot(2,2,1)
+
+
+# plot() graph draw karta hai
+
+# x = x-axis values
+
+# y = y-axis values
+
+# color="blue"
+# Graph blue color me hoga
+
+# marker="o"
+# Har point par circle marker show karega
+
+# linestyle="--"
+# Dashed line create karega
+
+# label="Sigmoid"
+# Legend me graph ka naam show karega
+
+mp.plot(
+    x,
+    y,
+
+    color="blue",
+
+    marker="o",
+
+    linestyle="--",
+
+    label="Sigmoid"
+)
+
+
+# xlabel() x-axis ka naam set karta hai
+
+mp.xlabel("Input", fontsize=12)
+
+
+# ylabel() y-axis ka naam set karta hai
+
+mp.ylabel("Output", fontsize=12)
+
+
+# legend() graph ka label show karta hai
+
+mp.legend()
+
+
+# grid() graph ke background me grid lines show karta hai
+# Isse graph read karna easy hota hai
+
+mp.grid()
+
+
+# ==========================================================
+#                   TANH GRAPH
+# ==========================================================
+
+# 2nd graph position use kar rahe hai
+
+mp.subplot(2,2,2)
+
+
+# tanh graph plot kar rahe hai
+
+mp.plot(
+    x,
+    y1,
+
+    color="red",
+
+    marker="o",
+
+    linestyle="--",
+
+    label="Hyperbolic Tangent"
+)
+
+
+# x-axis label
+
+mp.xlabel("Input", fontsize=12)
+
+
+# y-axis label
+
+mp.ylabel("Output", fontsize=12)
+
+
+# Legend display
+
+mp.legend()
+
+
+# Grid display
+
+mp.grid()
+
+
+# ==========================================================
+#                   ReLU GRAPH
+# ==========================================================
+
+# 3rd graph position use kar rahe hai
+
+mp.subplot(2,2,3)
+
+
+# ReLU graph plot kar rahe hai
+
+mp.plot(
+    x,
+    y2,
+
+    color="orange",
+
+    marker="o",
+
+    linestyle="--",
+
+    label="ReLU"
+)
+
+
+# x-axis label
+
+mp.xlabel("Input", fontsize=12)
+
+
+# y-axis label
+
+mp.ylabel("Output", fontsize=12)
+
+
+# Legend display
+
+mp.legend()
+
+
+# Grid display
+
+mp.grid()
+
+
+# ==========================================================
+#               SHOW ALL GRAPHS
+# ==========================================================
+
+# show() function screen par final graphs display karta hai
+
+# Agar show() nahi likhenge to graph visible nahi hoga
+
+mp.show()
+
+
+Simple Theory
+What are Activation Functions?
+
+Activation functions neural network me decide karte hai ki neuron activate hoga ya nahi.
+
+Ye non-linearity add karte hai taaki neural network complex problems solve kar sake.
+
+Activation Functions Used
+Function	Output Range	Use
+Sigmoid	0 to 1	Binary classification
+tanh	-1 to 1	Hidden layers
+ReLU	0 to ∞	Deep learning
+Graph Understanding
+Sigmoid
+S-shape curve
+Probability output deta hai
+tanh
+Zero centered function
+Faster training me help karta hai
+ReLU
+Negative values remove karta hai
+Deep learning me most popular
+10 Most Probable Viva Questions with Answers
+Q1. What is activation function?
+Hinglish:
+
+Activation function neuron ko activate ya deactivate karta hai.
+
+English:
+
+Activation function activates or deactivates a neuron.
+
+Q2. Why activation functions are needed?
+Hinglish:
+
+Ye neural network me non-linearity add karte hai.
+
+English:
+
+They add non-linearity to neural networks.
+
+Q3. What is sigmoid function?
+Hinglish:
+
+Sigmoid output ko 0 aur 1 ke bich convert karta hai.
+
+English:
+
+Sigmoid converts output between 0 and 1.
+
+Q4. What is output range of tanh?
+Hinglish:
+
+tanh ka output -1 se +1 hota hai.
+
+English:
+
+The output range of tanh is -1 to +1.
+
+Q5. What is ReLU?
+Hinglish:
+
+ReLU negative values ko zero bana deta hai.
+
+English:
+
+ReLU converts negative values to zero.
+
+Q6. Which activation function is most used in deep learning?
+Hinglish:
+
+ReLU sabse jyada use hota hai.
+
+English:
+
+ReLU is most commonly used in deep learning.
+
+Q7. What is the formula of sigmoid?
+Hinglish:
+
+Sigmoid formula 1/(1+e^-x) hota hai.
+
+English:
+
+The sigmoid formula is 1/(1+e^-x).
+
+f(x)=
+1+e
+−x
+1
+	​
+
+Q8. What is the range of sigmoid?
+Hinglish:
+
+Sigmoid ka range 0 se 1 hota hai.
+
+English:
+
+The range of sigmoid is 0 to 1.
+
+Q9. Why ReLU is faster?
+Hinglish:
+
+Kyuki iska calculation simple hota hai.
+
+English:
+
+Because its calculation is simple.
+
+Q10. What is vanishing gradient problem?
+Hinglish:
+
+Bahut small gradients hone se training slow ho jati hai.
+
+English:
+
+Training becomes slow due to very small gradients.'''                                                                    2. 
+
+
+
+"""# ==========================================================
+#   McCulloch-Pitts Neural Network for AND-NOT Function
+# ==========================================================
+
+# McCulloch-Pitts neuron sabse basic artificial neuron model hai
+
+# Ye binary inputs aur binary outputs par kaam karta hai
+
+# Is practical me hum AND-NOT logic gate implement karenge
+
+
+# ==========================================================
+#               FUNCTION DEFINITION
+# ==========================================================
+
+# "def" keyword function banane ke liye use hota hai
+
+# andnot(x1, x2)
+# Ye function 2 inputs lega:
+# x1 = first binary input
+# x2 = second binary input
+
+def andnot(x1, x2):
+
+
+    # ======================================================
+    #                   WEIGHTS
+    # ======================================================
+
+    # Neural network me har input ka ek weight hota hai
+
+    # Weight input ki importance decide karta hai
+
+    # w1 = 1
+    # Matlab x1 positive contribution dega
+
+    w1 = 1
+
+
+    # w2 = -1
+    # Matlab x2 inhibitory input hai
+    # Ye output ko reduce karega
+
+    w2 = -1
+
+
+    # ======================================================
+    #                   THRESHOLD
+    # ======================================================
+
+    # Threshold decide karta hai neuron activate hoga ya nahi
+
+    # Agar weighted sum >= threshold
+    # To neuron fire karega (output = 1)
+
+    # Warna output = 0
+
+    theta = 1
+
+
+    # ======================================================
+    #               WEIGHTED SUM CALCULATION
+    # ======================================================
+
+    # Neural network ka main calculation
+
+    # Formula:
+    # (weight × input) + (weight × input)
+
+    # Example:
+    # Agar x1=1 aur x2=0
+
+    # net_input =
+    # (1×1) + (-1×0)
+    # = 1 + 0
+    # = 1
+
+    net_input = (w1 * x1) + (w2 * x2)
+
+
+    # ======================================================
+    #               ACTIVATION FUNCTION
+    # ======================================================
+
+    # Step activation function use kar rahe hai
+
+    # Agar net_input threshold se bada ya equal hai
+    # To output = 1
+
+    if net_input >= theta:
+
+
+        # return 1
+        # Matlab neuron activate ho gaya
+
+        return 1
+
+
+    # Agar condition false ho
+
+    else:
+
+
+        # return 0
+        # Matlab neuron activate nahi hua
+
+        return 0
+
+
+# ==========================================================
+#               INPUT COMBINATIONS
+# ==========================================================
+
+# AND-NOT gate ke saare possible inputs
+
+# (0,0)
+# (0,1)
+# (1,0)
+# (1,1)
+
+# Tuple format me store kiya gaya hai
+
+inputs = [
+
+    (0,0),
+
+    (0,1),
+
+    (1,0),
+
+    (1,1)
+
+]
+
+
+# ==========================================================
+#               DISPLAY HEADING
+# ==========================================================
+
+# Output table ka heading print kar rahe hai
+
+print("x1 x2 Output")
+
+
+# ==========================================================
+#               LOOP THROUGH INPUTS
+# ==========================================================
+
+# for loop list ke har element ko ek-ek karke uthata hai
+
+# x1, x2 in inputs
+# Har tuple ko x1 aur x2 me divide karega
+
+for x1, x2 in inputs:
+
+
+    # ======================================================
+    #               FUNCTION CALL
+    # ======================================================
+
+    # andnot() function ko current input pair bhej rahe hai
+
+    # Function output calculate karega
+
+    output = andnot(x1, x2)
+
+
+    # ======================================================
+    #               PRINT OUTPUT
+    # ======================================================
+
+    # Har input aur uska output print karega
+
+    print(x1, x2, " ", output)
+
+    AND-NOT Truth Table
+x1	x2	Output
+0	0	0
+0	1	0
+1	0	1
+1	1	0
+Logic of AND-NOT Gate
+
+AND-NOT gate ka logic:
+
+Output = x1 AND (NOT x2)
+
+Matlab:
+
+x1 = 1 hona chahiye
+x2 = 0 hona chahiye
+
+Tabhi output = 1 aayega.
+
+McCulloch-Pitts Neuron Formula
+
+y={
+1,
+0,
+	​
+
+if ∑w
+i
+	​
+
+x
+i
+	​
+
+≥θ
+otherwise
+	​
+
+
+10 Most Probable Viva Questions with Answers
+Q1. What is McCulloch-Pitts neuron?
+Hinglish:
+
+Ye sabse basic artificial neuron model hai jo binary inputs aur outputs use karta hai.
+
+English:
+
+It is the simplest artificial neuron model using binary inputs and outputs.
+
+Q2. What is AND-NOT function?
+Hinglish:
+
+AND-NOT me output 1 tab aata hai jab x1=1 aur x2=0 ho.
+
+English:
+
+In AND-NOT, output is 1 only when x1=1 and x2=0.
+
+Q3. What is weight in neural network?
+Hinglish:
+
+Weight input ki importance decide karta hai.
+
+English:
+
+Weight determines the importance of an input.
+
+Q4. What is threshold?
+Hinglish:
+
+Threshold neuron activation ka decision value hota hai.
+
+English:
+
+Threshold is the decision value for neuron activation.
+
+Q5. Why w2 is negative?
+Hinglish:
+
+Kyuki x2 inhibitory input hai aur output ko reduce karta hai.
+
+English:
+
+Because x2 is an inhibitory input that reduces output.
+
+Q6. What is weighted sum?
+Hinglish:
+
+Inputs aur weights ka multiplication aur addition weighted sum hota hai.
+
+English:
+
+Weighted sum is the multiplication and addition of inputs and weights.
+
+Q7. What is activation function?
+Hinglish:
+
+Activation function decide karta hai neuron fire karega ya nahi.
+
+English:
+
+Activation function decides whether the neuron will fire or not.
+
+Q8. Which activation function is used here?
+Hinglish:
+
+Yaha step activation function use hua hai.
+
+English:
+
+Step activation function is used here.
+
+Q9. What is binary output?
+Hinglish:
+
+Binary output matlab sirf 0 ya 1.
+
+English:
+
+Binary output means only 0 or 1.
+
+Q10. What is the output range of McCulloch-Pitts neuron?
+Hinglish:
+
+Output sirf 0 ya 1 hota hai.
+
+English:
+
+The output is only 0 or 1.
+    """                                                                    3.'''# ==========================================================
+#   Perceptron Neural Network for Even-Odd Recognition
+# ==========================================================
+
+# Is practical me hum Perceptron Neural Network use karenge
+
+# Goal:
+# Program ko train karna taaki wo identify kar sake:
+# Number EVEN hai ya ODD
+
+# ASCII digits:
+# '0' se '9'
+
+# Even numbers:
+# 0,2,4,6,8
+
+# Odd numbers:
+# 1,3,5,7,9
+
+
+# ==========================================================
+#               TRAINING DATA
+# ==========================================================
+
+# Training data ek list hai
+
+# Har tuple me:
+# ('digit', target_output)
+
+# Target Output:
+# 1 = Even
+# 0 = Odd
+
+training_data = [
+
+    ('0',1),
+
+    ('1',0),
+
+    ('2',1),
+
+    ('3',0),
+
+    ('4',1),
+
+    ('5',0),
+
+    ('6',1),
+
+    ('7',0),
+
+    ('8',1),
+
+    ('9',0)
+
+]
+
+
+# ==========================================================
+#           INITIALIZE WEIGHT AND BIAS
+# ==========================================================
+
+# Weight neural network ka learning parameter hota hai
+
+# Starting me weight = 0 diya hai
+
+weight = 0
+
+
+# Bias decision boundary shift karne ke liye use hota hai
+
+# Starting bias bhi 0 rakha hai
+
+bias = 0
+
+
+# Learning rate batata hai:
+# Weight update kitna fast hoga
+
+# Small learning rate = slow learning
+# Large learning rate = fast learning
+
+learning_rate = 0.1
+
+
+# ==========================================================
+#                   TRAINING START
+# ==========================================================
+
+# epoch ka matlab:
+# Pura dataset ek baar train karna
+
+# range(10)
+# Total 10 epochs chalenge
+
+for epoch in range(10):
+
+
+    # training_data ke har element ko ek-ek karke uthayega
+
+    # digit = current digit
+    # target = expected output
+
+    for digit, target in training_data:
+
+
+        # ==================================================
+        #               FEATURE EXTRACTION
+        # ==================================================
+
+        # int(digit)
+        # Character ko integer me convert karega
+
+        # % 2
+        # Remainder check karega
+
+        # Even number:
+        # remainder = 0
+
+        # Odd number:
+        # remainder = 1
+
+        # Example:
+        # 4 % 2 = 0
+        # 7 % 2 = 1
+
+        x = int(digit) % 2
+
+
+        # ==================================================
+        #           PERCEPTRON OUTPUT CALCULATION
+        # ==================================================
+
+        # Formula:
+        # output = weight*x + bias
+
+        # Agar result >= 0
+        # output = 1
+
+        # Warna output = 0
+
+        # Ye step activation function hai
+
+        output = 1 if (weight * x + bias) >= 0 else 0
+
+
+        # ==================================================
+        #               ERROR CALCULATION
+        # ==================================================
+
+        # Error = Target - Output
+
+        # Example:
+        # Target = 1
+        # Output = 0
+        # Error = 1
+
+        error = target - output
+
+
+        # ==================================================
+        #               WEIGHT UPDATE
+        # ==================================================
+
+        # Perceptron learning rule
+
+        # Formula:
+        # new_weight =
+        # old_weight + learning_rate * error * input
+
+        weight += learning_rate * error * x
+
+
+        # ==================================================
+        #               BIAS UPDATE
+        # ==================================================
+
+        # Bias bhi update hota hai
+
+        # Formula:
+        # new_bias =
+        # old_bias + learning_rate * error
+
+        bias += learning_rate * error
+
+
+# ==========================================================
+#                   TESTING PHASE
+# ==========================================================
+
+# User se input le rahe hai
+
+# input() always string return karta hai
+
+num = input("Enter a digit (0-9): ")
+
+
+# ==========================================================
+#               FEATURE EXTRACTION
+# ==========================================================
+
+# Same logic:
+# Even = 0
+# Odd = 1
+
+x = int(num) % 2
+
+
+# ==========================================================
+#           FINAL PREDICTION
+# ==========================================================
+
+# Trained perceptron output calculate karega
+
+result = 1 if (weight * x + bias) >= 0 else 0
+
+
+# ==========================================================
+#               DISPLAY RESULT
+# ==========================================================
+
+# Agar result = 1
+# To number EVEN hai
+
+if result == 1:
+
+
+    print("Even Number")
+
+
+# Warna number ODD hai
+
+else:
+
+
+    print("Odd Number")
+    
+    
+    Simple Working of Program
+Step-by-Step Flow
+Input Digit
+    ↓
+Convert into Integer
+    ↓
+Check Remainder using %2
+    ↓
+Perceptron Calculation
+    ↓
+Step Activation Function
+    ↓
+Output:
+Even or Odd
+Perceptron Formula
+
+y={
+1,
+0,
+	​
+
+wx+b≥0
+wx+b<0
+	​
+
+
+Important Concept
+Why % 2 is used?
+Number Type	Result
+Even	0
+Odd	1
+
+Example:
+
+8 % 2 = 0
+7 % 2 = 1
+10 Most Probable Viva Questions with Answers
+Q1. What is Perceptron?
+Hinglish:
+
+Perceptron ek single layer neural network model hai.
+
+English:
+
+Perceptron is a single-layer neural network model.
+
+Q2. What is learning rate?
+Hinglish:
+
+Learning rate weight update ki speed decide karta hai.
+
+English:
+
+Learning rate decides the speed of weight updates.
+
+Q3. Why %2 is used?
+Hinglish:
+
+Even aur odd identify karne ke liye %2 use hota hai.
+
+English:
+
+%2 is used to identify even and odd numbers.
+
+Q4. What is weight?
+Hinglish:
+
+Weight input ki importance show karta hai.
+
+English:
+
+Weight shows the importance of an input.
+
+Q5. What is bias?
+Hinglish:
+
+Bias decision boundary ko shift karta hai.
+
+English:
+
+Bias shifts the decision boundary.
+
+Q6. What is epoch?
+Hinglish:
+
+Pura dataset ek baar train hona epoch kehlata hai.
+
+English:
+
+One complete training cycle of the dataset is called an epoch.
+
+Q7. What is activation function?
+Hinglish:
+
+Activation function output decide karta hai.
+
+English:
+
+Activation function decides the output.
+
+Q8. Which activation function is used here?
+Hinglish:
+
+Yaha step activation function use hua hai.
+
+English:
+
+Step activation function is used here.
+
+Q9. What is error in perceptron?
+Hinglish:
+
+Error = Target Output - Predicted Output.
+
+English:
+
+Error = Target Output - Predicted Output.
+
+Q10. Can perceptron solve XOR problem?
+Hinglish:
+
+Nahi, perceptron XOR solve nahi kar sakta.
+
+English:
+
+No, perceptron cannot solve the XOR problem.'''                                     4.
+'''# ==========================================================
+#       PERCEPTRON LEARNING LAW USING AND GATE
+# ==========================================================
+
+# Is practical me hum:
+# 1. Perceptron Neural Network implement karenge
+# 2. AND gate train karenge
+# 3. Decision boundary graphically show karenge
+
+# Perceptron ek single-layer neural network hai
+# Jo linear classification problems solve karta hai
+
+
+# ==========================================================
+#               IMPORT LIBRARIES
+# ==========================================================
+
+# NumPy mathematical operations aur arrays ke liye use hota hai
+
+import numpy as np
+
+
+# matplotlib graph plotting ke liye use hota hai
+
+import matplotlib.pyplot as pt
+
+
+# ==========================================================
+#               MAIN FUNCTION
+# ==========================================================
+
+# neuralnet() naam ka function bana rahe hai
+
+def neuralnet():
+
+
+    # ======================================================
+    #                   INPUT DATA
+    # ======================================================
+
+    # x1 first input values
+
+    # AND gate ke liye possible inputs:
+    # 0 0
+    # 1 0
+    # 0 1
+    # 1 1
+
+    x1 = np.array([0,1,0,1])
+
+
+    # x2 second input values
+
+    x2 = np.array([0,0,1,1])
+
+
+    # ======================================================
+    #               TARGET OUTPUT
+    # ======================================================
+
+    # AND gate truth table:
+
+    # 0 AND 0 = 0
+    # 1 AND 0 = 0
+    # 0 AND 1 = 0
+    # 1 AND 1 = 1
+
+    # t = target output
+
+    t = np.array([0,0,0,1])
+
+
+    # ======================================================
+    #               OUTPUT STORAGE
+    # ======================================================
+
+    # yin list output values store karegi
+
+    yin = [0,0,0,0]
+
+
+    # ======================================================
+    #           INITIAL WEIGHTS AND BIAS
+    # ======================================================
+
+    # Starting weights initialize kar rahe hai
+
+    # w1 = weight for x1
+    # w2 = weight for x2
+
+    w1 = 0.2
+
+    w2 = 0.2
+
+
+    # Bias initialize kar rahe hai
+
+    b = -0.2
+
+
+    # ======================================================
+    #               LEARNING RATE
+    # ======================================================
+
+    # alpha learning rate hai
+
+    # Ye decide karta hai:
+    # Weight kitna fast update hoga
+
+    alpha = 0.2
+
+
+    # ======================================================
+    #                   EPOCHS
+    # ======================================================
+
+    # epochs matlab:
+    # Kitni baar pura dataset train hoga
+
+    epochs = 4
+
+
+    # ======================================================
+    #               TRAINING START
+    # ======================================================
+
+    # Outer loop epochs ke liye
+
+    for epoch in range(epochs):
+
+
+        # Inner loop har training sample ke liye
+
+        for i in range(4):
+
+
+            # ==================================================
+            #           WEIGHTED SUM CALCULATION
+            # ==================================================
+
+            # Formula:
+            # w1*x1 + w2*x2 + bias
+
+            wsum = x1[i]*w1 + x2[i]*w2 + b
+
+
+            # ==================================================
+            #           ACTIVATION FUNCTION
+            # ==================================================
+
+            # Step activation function use kar rahe hai
+
+            # Agar weighted sum >= 0
+            # output = 1
+
+            # Warna output = 0
+
+            yin[i] = 1 if wsum >= 0 else 0
+
+
+            # ==================================================
+            #               ERROR CALCULATION
+            # ==================================================
+
+            # Error formula:
+            # Target - Output
+
+            error = t[i] - yin[i]
+
+
+            # ==================================================
+            #               WEIGHT UPDATE
+            # ==================================================
+
+            # Perceptron learning rule:
+
+            # new_weight =
+            # old_weight + learning_rate × error × input
+
+            w1 = w1 + alpha * error * x1[i]
+
+
+            # w2 update
+
+            w2 = w2 + alpha * error * x2[i]
+
+
+            # ==================================================
+            #               BIAS UPDATE
+            # ==================================================
+
+            # new_bias =
+            # old_bias + learning_rate × error
+
+            b = b + alpha * error
+
+
+    # ======================================================
+    #               FINAL WEIGHTS DISPLAY
+    # ======================================================
+
+    print("\nFinal Weights:")
+
+    print("w1 =", w1, " w2 =", w2, " b =", b)
+
+
+    # ======================================================
+    #               OUTPUT DISPLAY
+    # ======================================================
+
+    print("\nInput1 Input2 Output Target\n")
+
+
+    # Final testing loop
+
+    for i in range(4):
+
+
+        # Weighted sum calculate
+
+        wsum = x1[i]*w1 + x2[i]*w2 + b
+
+
+        # Final output calculate
+
+        yin[i] = 1 if wsum >= 0 else 0
+
+
+        # Input, predicted output aur target print karega
+
+        print(
+            x1[i],
+            "     ",
+            x2[i],
+            "     ",
+            yin[i],
+            "     ",
+            t[i]
+        )
+
+
+    # ======================================================
+    #               GRAPH PLOTTING
+    # ======================================================
+
+    # Scatter plot draw kar rahe hai
+
+
+    # x1[t==0]
+    # Jaha target output 0 hai un points ko select karega
+
+    # Red color me class 0 points show karega
+
+    pt.scatter(
+        x1[t==0],
+        x2[t==0],
+
+        color='red'
+    )
+
+
+    # Blue color me class 1 points show karega
+
+    pt.scatter(
+        x1[t==1],
+        x2[t==1],
+
+        color='blue'
+    )
+
+
+    # ======================================================
+    #               DECISION BOUNDARY
+    # ======================================================
+
+    # linspace continuous x-values generate karta hai
+
+    x = np.linspace(-0.5,1.5,100)
+
+
+    # Decision boundary equation:
+
+    # w1*x + w2*y + b = 0
+
+    # y ke liye solve kiya:
+
+    # y = -(w1*x + b)/w2
+
+    y = -(w1*x + b)/w2
+
+
+    # Decision boundary line draw kar rahe hai
+
+    # 'k' = black line
+
+    pt.plot(x,y,'k')
+
+
+    # ======================================================
+    #               GRAPH LABELS
+    # ======================================================
+
+    # x-axis label
+
+    pt.xlabel("x1")
+
+
+    # y-axis label
+
+    pt.ylabel("x2")
+
+
+    # Graph title
+
+    pt.title("Perceptron Decision Region (AND Gate)")
+
+
+    # Grid show karega
+
+    pt.grid()
+
+
+    # Final graph display karega
+
+    pt.show()
+
+
+# ==========================================================
+#               FUNCTION CALL
+# ==========================================================
+
+# neuralnet() function run kar rahe hai
+
+neuralnet()
+
+Simple Theory
+What is Perceptron Learning Law?
+
+Perceptron learning law weights ko automatically update karta hai taaki neural network correct output de sake.
+
+Perceptron Weight Update Formula
+
+w
+new
+	​
+
+=w
+old
+	​
+
++α×error×input
+
+Decision Boundary Equation
+
+w
+1
+	​
+
+x
+1
+	​
+
++w
+2
+	​
+
+x
+2
+	​
+
++b=0
+
+Decision Region Meaning
+
+Decision boundary graph ko 2 regions me divide karti hai:
+
+Class 0 region
+Class 1 region
+Graph Understanding
+Color	Meaning
+Red	Output 0
+Blue	Output 1
+Black Line	Decision Boundary
+AND Gate Truth Table
+x1	x2	Output
+0	0	0
+0	1	0
+1	0	0
+1	1	1
+10 Most Probable Viva Questions with Answers
+Q1. What is perceptron?
+Hinglish:
+
+Perceptron ek single-layer neural network hai jo classification karta hai.
+
+English:
+
+Perceptron is a single-layer neural network used for classification.
+
+Q2. What is perceptron learning law?
+Hinglish:
+
+Ye weights ko error ke basis par update karta hai.
+
+English:
+
+It updates weights based on error.
+
+Q3. What is decision boundary?
+Hinglish:
+
+Decision boundary classes ko separate karne wali line hoti hai.
+
+English:
+
+Decision boundary is the line separating classes.
+
+Q4. Why AND gate is used?
+Hinglish:
+
+Kyuki AND gate linearly separable problem hai.
+
+English:
+
+Because AND gate is a linearly separable problem.
+
+Q5. What is learning rate?
+Hinglish:
+
+Learning rate weight update ki speed decide karta hai.
+
+English:
+
+Learning rate determines the speed of weight updates.
+
+Q6. What is weighted sum?
+Hinglish:
+
+Inputs aur weights ka multiplication aur addition weighted sum hota hai.
+
+English:
+
+Weighted sum is the multiplication and addition of inputs and weights.
+
+Q7. Which activation function is used?
+Hinglish:
+
+Yaha step activation function use hua hai.
+
+English:
+
+Step activation function is used here.
+
+Q8. What is epoch?
+Hinglish:
+
+Pura dataset ek baar train hona epoch kehlata hai.
+
+English:
+
+One complete training cycle is called an epoch.
+
+Q9. What is bias?
+Hinglish:
+
+Bias decision boundary ko shift karta hai.
+
+English:
+
+Bias shifts the decision boundary.
+
+Q10. Can perceptron solve XOR problem?
+Hinglish:
+
+Nahi, XOR linearly separable nahi hai.
+
+English:
+
+No, XOR is not linearly separable.'''
+
+
+5.
+'''# ==========================================================
+#       BIDIRECTIONAL ASSOCIATIVE MEMORY (BAM)
+# ==========================================================
+
+# BAM ek type ka recurrent neural network hai
+
+# Iska full form:
+# Bidirectional Associative Memory
+
+# Ye input vector aur output vector ke bich association store karta hai
+
+# "Bidirectional" ka matlab:
+# x se y find kar sakte hai
+# aur y se x bhi find kar sakte hai
+
+
+# ==========================================================
+#               IMPORT NUMPY
+# ==========================================================
+
+# NumPy mathematical operations aur matrix calculations ke liye use hota hai
+
+import numpy as np
+
+
+# ==========================================================
+#               FIRST INPUT VECTOR
+# ==========================================================
+
+# x1 first input pattern hai
+
+# Yaha bipolar values use ho rahi hai:
+# 1 and -1
+
+# BAM generally bipolar data par kaam karta hai
+
+x1 = np.array([1,1,1])
+
+
+# ==========================================================
+#               FIRST OUTPUT VECTOR
+# ==========================================================
+
+# y1 corresponding output vector hai
+
+y1 = np.array([1,1])
+
+
+# ==========================================================
+#               SECOND INPUT VECTOR
+# ==========================================================
+
+# x2 second input pattern
+
+x2 = np.array([-1,-1,-1])
+
+
+# ==========================================================
+#               SECOND OUTPUT VECTOR
+# ==========================================================
+
+# y2 corresponding output pattern
+
+y2 = np.array([-1,-1])
+
+
+# ==========================================================
+#               WEIGHT MATRIX CREATION
+# ==========================================================
+
+# np.outer(a,b)
+# Outer product calculate karta hai
+
+# Outer product:
+# Row vector × Column vector
+
+# x1 aur y1 ka association matrix banega
+
+# x2 aur y2 ka association matrix banega
+
+# Dono matrices add karke final BAM weight matrix milega
+
+W1 = np.outer(x1,y1) + np.outer(x2,y2)
+
+
+# ==========================================================
+#               DISPLAY WEIGHT MATRIX
+# ==========================================================
+
+print("w =", W1)
+
+
+# ==========================================================
+#               FORWARD ASSOCIATION
+# ==========================================================
+
+# Forward call:
+# x → y mapping
+
+print("\n Forward call:")
+
+
+# ==========================================================
+#               TEST FIRST INPUT
+# ==========================================================
+
+# Original x1 print kar rahe hai
+
+print("Original x1:", x1)
+
+
+# ==========================================================
+#               OUTPUT CALCULATION
+# ==========================================================
+
+# np.dot(x1,W1)
+# Matrix multiplication perform karega
+
+# x1 × weight_matrix
+
+# Result continuous values me aayega
+
+# np.sign()
+# Positive value → 1
+# Negative value → -1
+# Zero → 0
+
+# Final bipolar output generate karega
+
+y1 = np.sign(np.dot(x1, W1))
+
+
+# Output print
+
+print("y1 =", y1)
+
+
+# ==========================================================
+#               TEST SECOND INPUT
+# ==========================================================
+
+print("Original x2:", x2)
+
+
+# x2 ke liye output calculate
+
+y2 = np.sign(np.dot(x2, W1))
+
+
+# Output print
+
+print("y2 =", y2)
+
+
+# ==========================================================
+#               BACKWARD ASSOCIATION
+# ==========================================================
+
+# Backward call:
+# y → x mapping
+
+print("\n Backward call:")
+
+
+# ==========================================================
+#               TEST FIRST OUTPUT
+# ==========================================================
+
+print("Original y1:", y1)
+
+
+# ==========================================================
+#           TRANSPOSE WEIGHT MATRIX
+# ==========================================================
+
+# W1.T
+# Weight matrix ka transpose
+
+# Rows columns me convert ho jate hai
+
+# Backward recall ke liye transpose use hota hai
+
+# y1 × W1.T
+
+x1 = np.sign(np.dot(y1, W1.T))
+
+
+# Recalled input print
+
+print("x1 =", x1)
+
+
+# ==========================================================
+#               TEST SECOND OUTPUT
+# ==========================================================
+
+print("Original y2:", y2)
+
+
+# y2 se x2 recall kar rahe hai
+
+x2 = np.sign(np.dot(y2, W1.T))
+
+
+# Final recalled pattern print
+
+print("x2 =", x2)
+
+
+
+Simple Theory
+What is BAM?
+
+BAM ek associative neural network hai jo:
+
+Input-output pair ko memory me store karta hai
+Dono directions me recall karta hai
+BAM Working
+Forward Recall
+Input Pattern (x)
+        ↓
+Weight Matrix
+        ↓
+Output Pattern (y)
+Backward Recall
+Output Pattern (y)
+        ↓
+Transpose Weight Matrix
+        ↓
+Input Pattern (x)
+BAM Weight Formula
+
+W=∑x
+i
+T
+	​
+
+y
+i
+	​
+
+
+Forward Recall Formula
+y=sgn(xW)
+s
+g
+n
+w
+Backward Recall Formula
+
+x=sgn(yW
+T
+)
+
+Important Concepts
+Term	Meaning
+Bipolar Data	Values are +1 and -1
+Outer Product	Matrix generation method
+sign()	Converts values to bipolar form
+Transpose	Rows ↔ Columns
+10 Most Probable Viva Questions with Answers
+Q1. What is BAM?
+Hinglish:
+
+BAM ek associative neural network hai jo bidirectional recall karta hai.
+
+English:
+
+BAM is an associative neural network that performs bidirectional recall.
+
+Q2. What is full form of BAM?
+Hinglish:
+
+BAM ka full form Bidirectional Associative Memory hai.
+
+English:
+
+BAM stands for Bidirectional Associative Memory.
+
+Q3. Why BAM is called bidirectional?
+Hinglish:
+
+Kyuki ye x→y aur y→x dono mapping karta hai.
+
+English:
+
+Because it performs both x→y and y→x mapping.
+
+Q4. What is outer product?
+Hinglish:
+
+Outer product do vectors se matrix create karta hai.
+
+English:
+
+Outer product creates a matrix from two vectors.
+
+Q5. Why bipolar values are used?
+Hinglish:
+
+BAM me stable associative memory ke liye bipolar values use hoti hai.
+
+English:
+
+Bipolar values are used for stable associative memory in BAM.
+
+Q6. What does np.sign() do?
+Hinglish:
+
+Ye positive ko 1 aur negative ko -1 banata hai.
+
+English:
+
+It converts positive values to 1 and negative values to -1.
+
+Q7. What is transpose matrix?
+Hinglish:
+
+Transpose me rows columns ban jate hai.
+
+English:
+
+In transpose, rows become columns.
+
+Q8. What is forward recall?
+Hinglish:
+
+Input se output find karna forward recall hai.
+
+English:
+
+Finding output from input is forward recall.
+
+Q9. What is backward recall?
+Hinglish:
+
+Output se input find karna backward recall hai.
+
+English:
+
+Finding input from output is backward recall.
+
+Q10. Which type of network is BAM?
+Hinglish:
+
+BAM ek recurrent neural network hai.
+
+English:
+
+BAM is a recurrent neural network.'''                                                                      6.
+'''# ==========================================================
+#       ARTIFICIAL NEURAL NETWORK IMPLEMENTATION
+#       USING FORWARD & BACK PROPAGATION
+# ==========================================================
+
+# Is practical me hum:
+# 1. Artificial Neural Network (ANN) banayenge
+# 2. Forward propagation implement karenge
+# 3. Backpropagation implement karenge
+# 4. XOR gate train karenge
+
+# XOR gate:
+# 0 XOR 0 = 0
+# 0 XOR 1 = 1
+# 1 XOR 0 = 1
+# 1 XOR 1 = 0
+
+
+# ==========================================================
+#               IMPORT LIBRARIES
+# ==========================================================
+
+# NumPy mathematical calculations aur matrix operations ke liye use hota hai
+
+import numpy as np
+
+
+# numpy.random random weights generate karne ke liye use hota hai
+
+import numpy.random as ar
+
+
+# ==========================================================
+#               INPUT DATASET
+# ==========================================================
+
+# X input patterns store karta hai
+
+# Har row ek training example hai
+
+X = np.array([
+
+    [0,0],
+
+    [0,1],
+
+    [1,0],
+
+    [1,1]
+
+])
+
+
+# ==========================================================
+#               TARGET OUTPUT
+# ==========================================================
+
+# XOR gate ka expected output
+
+Y = np.array([
+
+    [0],
+
+    [1],
+
+    [1],
+
+    [0]
+
+])
+
+
+# ==========================================================
+#               LEARNING RATE
+# ==========================================================
+
+# Learning rate decide karta hai:
+# Weight kitni speed se update honge
+
+# Small learning rate:
+# Slow learning
+
+# Large learning rate:
+# Fast learning
+
+lr = 0.5
+
+
+# ==========================================================
+#               RANDOM SEED
+# ==========================================================
+
+# Same random values har baar generate karne ke liye
+
+np.random.seed(0)
+
+
+# ==========================================================
+#               INITIAL WEIGHTS
+# ==========================================================
+
+print("**************** WEIGHTS ****************")
+
+
+# ==========================================================
+#               HIDDEN LAYER WEIGHTS
+# ==========================================================
+
+# W1 = Input layer → Hidden layer weights
+
+# ar.rand(2,2)
+# 2 rows and 2 columns random matrix create karega
+
+W1 = ar.rand(2,2)
+
+
+# Initial hidden layer weights print kar rahe hai
+
+print("W1 =\n", W1)
+
+
+# ==========================================================
+#               OUTPUT LAYER WEIGHTS
+# ==========================================================
+
+# W2 = Hidden layer → Output layer weights
+
+# 2 hidden neurons
+# 1 output neuron
+
+W2 = ar.rand(2,1)
+
+
+# Initial output weights print
+
+print("\nW2 =\n", W2)
+
+
+# ==========================================================
+#               SIGMOID FUNCTION
+# ==========================================================
+
+# Sigmoid activation function
+
+# Formula:
+# 1 / (1 + e^-x)
+
+# Output range:
+# 0 to 1
+
+def sigmoid(x):
+
+
+    return 1 / (1 + np.exp(-x))
+
+
+# ==========================================================
+#           DERIVATIVE OF SIGMOID FUNCTION
+# ==========================================================
+
+# Backpropagation me derivative use hota hai
+
+# Formula:
+# sigmoid(x) * (1 - sigmoid(x))
+
+def sigmoid_d(x):
+
+
+    return x * (1 - x)
+
+
+# ==========================================================
+#               HIDDEN LAYER OUTPUT
+# ==========================================================
+
+print("\n**************** HIDDEN LAYER ****************")
+
+
+# ==========================================================
+#               MATRIX MULTIPLICATION
+# ==========================================================
+
+# np.dot(X,W1)
+
+# Input layer aur hidden layer weights ka multiplication
+
+# Result:
+# Hidden layer input
+
+x = np.dot(X, W1)
+
+
+# ==========================================================
+#               ACTIVATION FUNCTION
+# ==========================================================
+
+# Hidden layer par sigmoid apply kar rahe hai
+
+h = sigmoid(x)
+
+
+# Hidden layer output print
+
+print("Output of Hidden Layer (h):\n", h)
+
+
+# ==========================================================
+#               OUTPUT LAYER
+# ==========================================================
+
+print("\n**************** OUTPUT LAYER ****************")
+
+
+# Hidden layer output × output weights
+
+y = np.dot(h, W2)
+
+
+# Final output neuron par sigmoid apply
+
+o = sigmoid(y)
+
+
+# Final output print
+
+print("Output of Output Layer (o):\n", o)
+
+
+# ==========================================================
+#               TRAINING START
+# ==========================================================
+
+# Total 3000 epochs training chalegi
+
+for i in range(3000):
+
+
+    # ======================================================
+    #               FORWARD PROPAGATION
+    # ======================================================
+
+    # Step 1:
+    # Input → Hidden Layer
+
+    x = np.dot(X, W1)
+
+
+    # Hidden layer activation
+
+    h = sigmoid(x)
+
+
+    # Step 2:
+    # Hidden → Output Layer
+
+    y = np.dot(h, W2)
+
+
+    # Final output
+
+    o = sigmoid(y)
+
+
+    # ======================================================
+    #               ERROR CALCULATION
+    # ======================================================
+
+    # Error = Target - Predicted Output
+
+    e = Y - o
+
+
+    # ======================================================
+    #               BACKPROPAGATION
+    # ======================================================
+
+    # Output layer delta
+
+    # Error × derivative
+
+    d_output = e * sigmoid_d(o)
+
+
+    # Hidden layer delta
+
+    # Output delta ko backward propagate kar rahe hai
+
+    d_hidden = np.dot(d_output, W2.T) * sigmoid_d(h)
+
+
+    # ======================================================
+    #               DISPLAY ERROR
+    # ======================================================
+
+    # Har 500 epochs ke baad details print karega
+
+    if(i % 500 == 0):
+
+
+        print("\nEpoch:", i)
+
+
+        # Mean Square Error print
+
+        print("MSE =", np.mean(e**2))
+
+
+        # Output layer delta print
+
+        print("d_output =\n", d_output)
+
+
+        # Hidden layer delta print
+
+        print("d_hidden =\n", d_hidden)
+
+
+    # ======================================================
+    #               WEIGHT UPDATE
+    # ======================================================
+
+    # Output layer weights update
+
+    # Formula:
+    # New Weight =
+    # Old Weight + learning_rate × gradient
+
+    W2 = W2 + np.dot(h.T, d_output) * lr
+
+
+    # Hidden layer weights update
+
+    W1 = W1 + np.dot(X.T, d_hidden) * lr
+
+
+# ==========================================================
+#               FINAL OUTPUT
+# ==========================================================
+
+print("\n**************** FINAL OUTPUT ****************")
+
+
+# ==========================================================
+#               BINARY CONVERSION
+# ==========================================================
+
+# Agar output > 0.5
+# To output = 1
+
+# Warna output = 0
+
+o = [[1 if val > 0.5 else 0] for [val] in o]
+
+
+# List ko NumPy array me convert kar rahe hai
+
+o = np.array(o)
+
+
+# Final predicted output print
+
+print("Predicted Output:\n", o)
+
+
+# ==========================================================
+#               FINAL WEIGHTS
+# ==========================================================
+
+print("\n**************** FINAL WEIGHTS ****************")
+
+
+# Final output layer weights
+
+print("W2 =\n", W2)
+
+
+# Final hidden layer weights
+
+print("\nW1 =\n", W1)
+
+
+Simple Theory
+What is Forward Propagation?
+
+Forward propagation me:
+
+Input hidden layer me jata hai
+Fir output layer me jata hai
+Final prediction milta hai
+Forward Propagation Formula
+
+Output=Activation(Input×Weight+Bias)
+
+What is Backpropagation?
+
+Backpropagation me:
+
+Error calculate hota hai
+Error backward propagate hota hai
+Weights update hote hai
+Weight Update Formula
+
+W
+new
+	​
+
+=W
+old
+	​
+
++LearningRate×Gradient
+
+XOR Truth Table
+x1	x2	Output
+0	0	0
+0	1	1
+1	0	1
+1	1	0
+ANN Architecture
+Input Layer
+      ↓
+Hidden Layer
+      ↓
+Output Layer
+10 Most Probable Viva Questions with Answers
+Q1. What is ANN?
+Hinglish:
+
+ANN human brain inspired neural network model hai.
+
+English:
+
+ANN is a neural network model inspired by the human brain.
+
+Q2. What is forward propagation?
+Hinglish:
+
+Input se output calculate karna forward propagation hai.
+
+English:
+
+Calculating output from input is forward propagation.
+
+Q3. What is backpropagation?
+Hinglish:
+
+Error ko backward bhejkar weights update karna backpropagation hai.
+
+English:
+
+Updating weights by sending error backward is backpropagation.
+
+Q4. Why sigmoid function is used?
+Hinglish:
+
+Sigmoid output ko 0 aur 1 ke bich convert karta hai.
+
+English:
+
+Sigmoid converts output between 0 and 1.
+
+Q5. What is learning rate?
+Hinglish:
+
+Learning rate weight update ki speed decide karta hai.
+
+English:
+
+Learning rate determines the speed of weight updates.
+
+Q6. What is epoch?
+Hinglish:
+
+Pura dataset ek baar train hona epoch hota hai.
+
+English:
+
+One complete dataset training cycle is called an epoch.
+
+Q7. What is hidden layer?
+Hinglish:
+
+Hidden layer input aur output ke bich processing karta hai.
+
+English:
+
+Hidden layer performs processing between input and output.
+
+Q8. Why XOR requires hidden layer?
+Hinglish:
+
+Kyuki XOR non-linear problem hai.
+
+English:
+
+Because XOR is a non-linear problem.
+
+Q9. What is MSE?
+Hinglish:
+
+MSE average squared error hota hai.
+
+English:
+
+MSE is the average squared error.
+
+Q10. What is activation function?
+Hinglish:
+
+Activation function neuron ka output decide karta hai.
+
+English:
+
+Activation function decides neuron output.'''                                                           7.
+
+'''# ==========================================================
+#       BACK PROPAGATION NETWORK FOR XOR FUNCTION
+# ==========================================================
+
+# Is practical me hum XOR function implement karenge
+
+# XOR Truth Table:
+
+#  1 XOR 1 = 0
+#  1 XOR 0 = 1
+#  0 XOR 1 = 1
+#  0 XOR 0 = 0
+
+# Yaha bipolar representation use ho raha hai:
+# 1  → TRUE
+# -1 → FALSE
+
+# Ye program associative neural network style me
+# pattern storage aur recall perform karta hai
+
+
+# ==========================================================
+#               IMPORT NUMPY
+# ==========================================================
+
+# NumPy matrix calculations aur arrays ke liye use hota hai
+
+import numpy as np
+
+
+# ==========================================================
+#               INPUT PATTERNS
+# ==========================================================
+
+# p matrix training patterns ko store karta hai
+
+# Har row ek pattern hai
+
+# Bipolar representation:
+# 1 and -1
+
+# Patterns XOR logic represent kar rahe hai
+
+p = np.array([
+
+    [1,-1,-1,1],
+
+    [-1,1,-1,1],
+
+    [-1,1,1,-1],
+
+    [1,-1,1,-1]
+
+])
+
+
+# ==========================================================
+#               INITIAL WEIGHT MATRIX
+# ==========================================================
+
+# zeros((4,4))
+# 4×4 matrix create karega jisme initially sab values 0 hongi
+
+w = np.zeros((4,4))
+
+
+# ==========================================================
+#               WEIGHT MATRIX CALCULATION
+# ==========================================================
+
+# p.T
+# Matrix transpose
+
+# Rows aur columns interchange ho jayenge
+
+# np.dot(p.T,p)
+# Matrix multiplication
+
+# Hebbian learning rule use ho raha hai
+
+# Final associative memory weight matrix create hogi
+
+w = np.dot(p.T, p)
+
+
+# ==========================================================
+#           REMOVE SELF CONNECTIONS
+# ==========================================================
+
+# Neural network me neuron khud se connect nahi hona chahiye
+
+# fill_diagonal(matrix, value)
+
+# Diagonal elements ko 0 set karega
+
+np.fill_diagonal(w,0)
+
+
+# ==========================================================
+#               DISPLAY WEIGHT MATRIX
+# ==========================================================
+
+print("Weight matrix:", w)
+
+
+# ==========================================================
+#               TEST INPUT PATTERNS
+# ==========================================================
+
+# n matrix noisy ya test patterns store karta hai
+
+# In patterns ko network recall karega
+
+n = np.array([
+
+    [1,1,-1,1],
+
+    [-1,-1,-1,1],
+
+    [1,1,1,-1],
+
+    [1,-1,1,1]
+
+])
+
+
+# ==========================================================
+#               NETWORK CALCULATION
+# ==========================================================
+
+# Weight matrix × input patterns
+
+# Isse neuron activations calculate honge
+
+x = np.dot(w, n)
+
+
+# ==========================================================
+#               ACTIVATION FUNCTION
+# ==========================================================
+
+# np.where(condition,true,false)
+
+# Agar x >= 0
+# Output = 1
+
+# Warna output = -1
+
+# Ye bipolar step activation function hai
+
+y = np.where(x >= 0, 1, -1)
+
+
+# ==========================================================
+#               DISPLAY OUTPUT
+# ==========================================================
+
+# Final recalled output patterns print honge
+
+print("Output pattern:\n", y)
+
+
+
+
+Simple Theory
+What is XOR Function?
+
+XOR gate tabhi 1 output deta hai jab inputs different ho.
+
+XOR Truth Table
+Input 1	Input 2	XOR Output
+0	0	0
+0	1	1
+1	0	1
+1	1	0
+Bipolar Representation
+Binary	Bipolar
+0	-1
+1	1
+Hebbian Learning Rule
+
+Network patterns ko weight matrix me store karta hai.
+
+Formula:
+
+W=P
+T
+P
+
+Activation Function
+
+Bipolar step activation:
+
+y={
+1,
+−1,
+	​
+
+x≥0
+x<0
+	​
+
+
+Working Flow
+Input Pattern
+      ↓
+Weight Matrix Multiplication
+      ↓
+Activation Function
+      ↓
+Recalled Output Pattern
+Important Concepts
+Term	Meaning
+Weight Matrix	Stored memory patterns
+Transpose	Row ↔ Column conversion
+Bipolar Values	+1 and -1
+Activation Function	Final output decide karta hai
+10 Most Probable Viva Questions with Answers
+Q1. What is XOR function?
+Hinglish:
+
+XOR me output 1 tab aata hai jab inputs different ho.
+
+English:
+
+XOR gives output 1 when inputs are different.
+
+Q2. Why bipolar values are used?
+Hinglish:
+
+Associative neural network me stable computation ke liye bipolar values use hoti hai.
+
+English:
+
+Bipolar values are used for stable computation in associative neural networks.
+
+Q3. What is weight matrix?
+Hinglish:
+
+Weight matrix stored patterns ko represent karti hai.
+
+English:
+
+Weight matrix represents stored patterns.
+
+Q4. What does np.dot() do?
+Hinglish:
+
+Ye matrix multiplication karta hai.
+
+English:
+
+It performs matrix multiplication.
+
+Q5. What is transpose matrix?
+Hinglish:
+
+Transpose me rows columns ban jate hai.
+
+English:
+
+Transpose converts rows into columns.
+
+Q6. Why diagonal values are zero?
+Hinglish:
+
+Neuron self-connection avoid karne ke liye.
+
+English:
+
+To avoid self-connections of neurons.
+
+Q7. What is activation function?
+Hinglish:
+
+Activation function final output decide karta hai.
+
+English:
+
+Activation function decides the final output.
+
+Q8. Which activation function is used here?
+Hinglish:
+
+Yaha bipolar step activation function use hua hai.
+
+English:
+
+Bipolar step activation function is used here.
+
+Q9. What is Hebbian learning?
+Hinglish:
+
+Hebbian learning patterns ko weights me store karta hai.
+
+English:
+
+Hebbian learning stores patterns into weights.
+
+Q10. Is XOR linearly separable?
+Hinglish:
+
+Nahi, XOR linearly separable nahi hai.
+
+English:
+
+No, XOR is not linearly separable.'''                                                                                                          8.
+    '''# ==========================================================
+#       ART NEURAL NETWORK (Adaptive Resonance Theory)
+# ==========================================================
+
+# ART ka full form:
+# Adaptive Resonance Theory
+
+# ART neural network unsupervised learning use karta hai
+
+# Iska main kaam:
+# Similar patterns ko same cluster me group karna
+
+# ART ka advantage:
+# Naye patterns learn karta hai bina purani memory bhulaye
+
+# Is practical me:
+# Input patterns ko clusters me divide karenge
+
+
+# ==========================================================
+#               IMPORT NUMPY
+# ==========================================================
+
+# NumPy mathematical operations aur arrays ke liye use hota hai
+
+import numpy as np
+
+
+# ==========================================================
+#               INPUT PATTERNS
+# ==========================================================
+
+# X matrix me input patterns stored hai
+
+# Har row ek input pattern represent karti hai
+
+# 1 aur 0 binary values use ho rahi hai
+
+X = np.array([
+
+    [1,1,0,0],
+
+    [1,1,0,1],
+
+    [0,0,1,1],
+
+    [0,0,1,0]
+
+])
+
+
+# ==========================================================
+#               VIGILANCE PARAMETER
+# ==========================================================
+
+# Vigilance parameter similarity threshold hota hai
+
+# Ye decide karta hai:
+# Pattern existing cluster me jayega
+# ya naya cluster banega
+
+# High vigilance:
+# More clusters
+
+# Low vigilance:
+# Fewer clusters
+
+vigilance = 0.6
+
+
+# ==========================================================
+#               CLUSTER WEIGHTS
+# ==========================================================
+
+# weights list clusters ke prototype patterns store karegi
+
+# Initially empty hai
+# Kyuki abhi koi cluster create nahi hua
+
+weights = []
+
+
+# ==========================================================
+#               TRAINING START
+# ==========================================================
+
+# for loop X ke har pattern ko ek-ek karke process karega
+
+for x in X:
+
+
+    # Pattern ko NumPy array me convert kar rahe hai
+
+    x = np.array(x)
+
+
+    # placed variable check karega:
+    # Pattern kisi cluster me gaya ya nahi
+
+    placed = False
+
+
+    # ======================================================
+    #           EXISTING CLUSTERS CHECK
+    # ======================================================
+
+    # Existing clusters ko check kar rahe hai
+
+    for i in range(len(weights)):
+
+
+        # Current cluster prototype
+
+        w = weights[i]
+
+
+        # ==================================================
+        #               MATCH FUNCTION
+        # ==================================================
+
+        # np.minimum(x,w)
+
+        # Input aur cluster prototype ka element-wise minimum
+
+        # Example:
+        # x = [1,1,0,1]
+        # w = [1,1,0,0]
+
+        # minimum =
+        # [1,1,0,0]
+
+        # sum(np.minimum(x,w))
+        # Matching bits count karega
+
+        # sum(x)
+        # Total active bits count karega
+
+        # Final similarity ratio
+
+        match = sum(np.minimum(x, w)) / sum(x)
+
+
+        # ==================================================
+        #               VIGILANCE TEST
+        # ==================================================
+
+        # Agar similarity vigilance se jyada ya equal hai
+
+        if match >= vigilance:
+
+
+            # Pattern current cluster me assign hoga
+
+            print(x, "= Cluster", i)
+
+
+            # ==============================================
+            #           CLUSTER PROTOTYPE UPDATE
+            # ==============================================
+
+            # Cluster prototype update kar rahe hai
+
+            # Common features preserve hongi
+
+            weights[i] = np.minimum(x, w)
+
+
+            # placed = True
+            # Matlab pattern cluster me place ho gaya
+
+            placed = True
+
+
+            # break:
+            # Further clusters check nahi karega
+
+            break
+
+
+    # ======================================================
+    #               CREATE NEW CLUSTER
+    # ======================================================
+
+    # Agar pattern kisi cluster me place nahi hua
+
+    if not placed:
+
+
+        # New cluster create hoga
+
+        print(x, "= New Cluster", len(weights))
+
+
+        # Current pattern ko cluster prototype bana do
+
+        weights.append(x)
+
+
+# ==========================================================
+#               FINAL RESULTS
+# ==========================================================
+
+# Total clusters print
+
+print("\nClusters formed:", len(weights))
+
+
+# ==========================================================
+#               FINAL CLUSTER WEIGHTS
+# ==========================================================
+
+print("\nFinal Cluster Weights:")
+
+
+# Har cluster ka prototype print karenge
+
+for i in range(len(weights)):
+
+
+    print("Cluster", i, ":", weights[i])
+    
+    
+    
+    
+  Simple Theory
+What is ART Neural Network?
+
+ART ek unsupervised neural network hai jo:
+
+Similar patterns ko clusters me group karta hai
+Naye patterns learn karta hai
+Purani memory retain karta hai
+ART Working Flow
+Input Pattern
+      ↓
+Similarity Check
+      ↓
+Vigilance Test
+      ↓
+Existing Cluster OR New Cluster
+Match Function Formula
+
+Match=
+∑x
+∑min(x,w)
+	​
+
+
+Vigilance Parameter
+Vigilance Value	Result
+High	More clusters
+Low	Fewer clusters
+Important Concepts
+Term	Meaning
+Cluster	Similar patterns group
+Prototype	Cluster representative pattern
+Vigilance	Similarity threshold
+Unsupervised Learning	No target output
+Expected Output
+[1 1 0 0] = New Cluster 0
+[1 1 0 1] = Cluster 0
+[0 0 1 1] = New Cluster 1
+[0 0 1 0] = Cluster 1
+
+Clusters formed: 2
+10 Most Probable Viva Questions with Answers
+Q1. What is ART?
+Hinglish:
+
+ART ek unsupervised neural network model hai.
+
+English:
+
+ART is an unsupervised neural network model.
+
+Q2. What is full form of ART?
+Hinglish:
+
+ART ka full form Adaptive Resonance Theory hai.
+
+English:
+
+ART stands for Adaptive Resonance Theory.
+
+Q3. What is clustering?
+Hinglish:
+
+Similar patterns ko group karna clustering kehlata hai.
+
+English:
+
+Grouping similar patterns is called clustering.
+
+Q4. What is vigilance parameter?
+Hinglish:
+
+Vigilance similarity threshold hota hai.
+
+English:
+
+Vigilance is the similarity threshold.
+
+Q5. What happens if vigilance is high?
+Hinglish:
+
+High vigilance se jyada clusters bante hai.
+
+English:
+
+High vigilance creates more clusters.
+
+Q6. What is unsupervised learning?
+Hinglish:
+
+Jisme target output nahi hota use unsupervised learning kehte hai.
+
+English:
+
+Learning without target output is called unsupervised learning.
+
+Q7. What is cluster prototype?
+Hinglish:
+
+Cluster ka representative pattern prototype hota hai.
+
+English:
+
+The representative pattern of a cluster is called prototype.
+
+Q8. Why np.minimum() is used?
+Hinglish:
+
+Common matching features find karne ke liye.
+
+English:
+
+To find common matching features.
+
+Q9. What is match function?
+Hinglish:
+
+Match function similarity measure calculate karta hai.
+
+English:
+
+Match function calculates similarity measure.
+
+Q10. What is the advantage of ART?
+Hinglish:
+
+ART naye patterns learn karta hai bina purani memory bhulaye.
+
+English:
+
+ART learns new patterns without forgetting old memory.  '''                                                                                            9.'''# ==========================================================
+#   BACK PROPAGATION FEED-FORWARD NEURAL NETWORK
+# ==========================================================
+
+# Is practical me hum:
+# 1. Feed-Forward Neural Network banayenge
+# 2. XOR gate train karenge
+# 3. Forward propagation use karenge
+# 4. Backpropagation se weights update karenge
+
+# XOR Truth Table:
+# 0 XOR 0 = 0
+# 0 XOR 1 = 1
+# 1 XOR 0 = 1
+# 1 XOR 1 = 0
+
+
+# ==========================================================
+#               IMPORT NUMPY
+# ==========================================================
+
+# NumPy mathematical calculations aur matrix operations ke liye use hota hai
+
+import numpy as np
+
+
+# ==========================================================
+#               INPUT DATASET
+# ==========================================================
+
+# X me training input patterns store hai
+
+# Har row ek training sample hai
+
+X = np.array([
+
+    [0,0],
+
+    [0,1],
+
+    [1,0],
+
+    [1,1]
+
+])
+
+
+# ==========================================================
+#               TARGET OUTPUT
+# ==========================================================
+
+# XOR gate ka expected output
+
+Y = np.array([
+
+    [0],
+
+    [1],
+
+    [1],
+
+    [0]
+
+])
+
+
+# ==========================================================
+#               DISPLAY INPUT/OUTPUT
+# ==========================================================
+
+print("Input =", X)
+
+print("Output =", Y)
+
+
+# ==========================================================
+#               RANDOM SEED
+# ==========================================================
+
+# Same random weights generate karne ke liye
+
+np.random.seed(0)
+
+
+# ==========================================================
+#               INITIAL WEIGHTS
+# ==========================================================
+
+# W1 = Input layer → Hidden layer weights
+
+# rand(2,2)
+# 2×2 random matrix generate karega
+
+W1 = np.random.rand(2,2)
+
+
+# W2 = Hidden layer → Output layer weights
+
+# 2 hidden neurons
+# 1 output neuron
+
+W2 = np.random.rand(2,1)
+
+
+# ==========================================================
+#               DISPLAY INITIAL WEIGHTS
+# ==========================================================
+
+print("Weight initially:")
+
+print("W1 =", W1)
+
+print("W2 =", W2)
+
+
+# ==========================================================
+#               SIGMOID FUNCTION
+# ==========================================================
+
+# Sigmoid activation function
+
+# Formula:
+# 1 / (1 + e^-x)
+
+# Output range:
+# 0 to 1
+
+def sigmoid(inp):
+
+
+    # Sigmoid calculation
+
+    a = 1 / (1 + np.exp(-inp))
+
+
+    # Output return
+
+    return a
+
+
+# ==========================================================
+#           SIGMOID DERIVATIVE FUNCTION
+# ==========================================================
+
+# Backpropagation me derivative use hota hai
+
+# Formula:
+# sigmoid(x)*(1-sigmoid(x))
+
+def sigmoid_derivative(x):
+
+
+    return x * (1 - x)
+
+
+# ==========================================================
+#               TRAINING PARAMETERS
+# ==========================================================
+
+# epochs:
+# Total training iterations
+
+epochs = 5000
+
+
+# learning rate:
+# Weight update speed
+
+lr = 0.1
+
+
+# ==========================================================
+#               TRAINING START
+# ==========================================================
+
+# Training loop
+
+for i in range(epochs):
+
+
+     # =====================================================
+     #           FORWARD PROPAGATION
+     # =====================================================
+
+     # Input layer → Hidden layer
+
+     # X × W1
+
+     H = sigmoid(np.dot(X, W1))
+
+
+     # =====================================================
+     #           OUTPUT LAYER CALCULATION
+     # =====================================================
+
+     # Hidden layer → Output layer
+
+     O = sigmoid(np.dot(H, W2))
+
+
+     # =====================================================
+     #               ERROR CALCULATION
+     # =====================================================
+
+     # Error = Target - Predicted Output
+
+     error = Y - O
+
+
+     # =====================================================
+     #           MEAN SQUARE ERROR
+     # =====================================================
+
+     # Average squared error calculate karega
+
+     mse = np.mean(error * error)
+
+
+     # =====================================================
+     #               OUTPUT DELTA
+     # =====================================================
+
+     # Backpropagation output gradient
+
+     dO = error * sigmoid_derivative(O)
+
+
+     # =====================================================
+     #               HIDDEN DELTA
+     # =====================================================
+
+     # Hidden layer gradient calculation
+
+     # np.outer()
+     # Outer product calculate karta hai
+
+     dH = np.outer(dO, W2.T) * sigmoid_derivative(H)
+
+
+     # =====================================================
+     #               WEIGHT UPDATE
+     # =====================================================
+
+     # Output layer weights update
+
+     W2 = W2 + np.dot(H.T, dO) * lr
+
+
+     # Hidden layer weights update
+
+     W1 = W1 + np.dot(X.T, dH) * lr
+
+
+# ==========================================================
+#               FINAL WEIGHTS
+# ==========================================================
+
+print("\n*********************************")
+
+print("Final weight after training:")
+
+print("W1 =", W1)
+
+print("W2 =", W2)
+
+
+# ==========================================================
+#               OUTPUT AFTER TRAINING
+# ==========================================================
+
+print("\n******************************")
+
+print("Output after training:")
+
+print(O)
+
+
+# ==========================================================
+#               FINAL OUTPUT CONVERSION
+# ==========================================================
+
+# FO final binary outputs store karega
+
+FO = []
+
+
+# Har output check karenge
+
+for i in range(4):
+
+
+    # Agar output > 0.5
+    # Final output = 1
+
+    if(O[i] > 0.5):
+
+
+        FO.append(1)
+
+
+    # Warna output = 0
+
+    else:
+
+
+        FO.append(0)
+
+
+# ==========================================================
+#               DISPLAY FINAL OUTPUT
+# ==========================================================
+
+print("Final Output after training:")
+
+print(FO)
+
+
+# ==========================================================
+#               DISPLAY RESULT TABLE
+# ==========================================================
+
+print("\n----------------------")
+
+print(" X ","|"," Y ","|","O")
+
+print("----------------------")
+
+
+# Final comparison table
+
+for i in range(4):
+
+
+    print(X[i], "|", Y[i], "|", FO[i])
+    
+    
+    
+    
+    Simple Theory
+What is Feed-Forward Neural Network?
+
+Feed-forward network me:
+
+Data sirf forward direction me move karta hai
+Input → Hidden → Output
+Network Architecture
+Input Layer
+      ↓
+Hidden Layer
+      ↓
+Output Layer
+Forward Propagation Formula
+
+Output=Activation(Input×Weight)
+
+Backpropagation Formula
+
+W
+new
+	​
+
+=W
+old
+	​
+
++LearningRate×Gradient
+
+Sigmoid Formula
+f(x)=
+1+e
+−x
+1
+	​
+
+XOR Truth Table
+x1	x2	XOR
+0	0	0
+0	1	1
+1	0	1
+1	1	0
+Important Concepts
+Term	Meaning
+Forward Propagation	Input → Output calculation
+Backpropagation	Error backward भेजकर weight update
+Epoch	One complete training cycle
+Learning Rate	Weight update speed
+Hidden Layer	Intermediate processing layer
+10 Most Probable Viva Questions with Answers
+Q1. What is feed-forward neural network?
+Hinglish:
+
+Feed-forward network me data sirf forward direction me move karta hai.
+
+English:
+
+In a feed-forward network, data moves only in the forward direction.
+
+Q2. What is backpropagation?
+Hinglish:
+
+Error ko backward bhejkar weights update karna backpropagation hai.
+
+English:
+
+Updating weights by sending error backward is backpropagation.
+
+Q3. Why hidden layer is used?
+Hinglish:
+
+Complex non-linear problems solve karne ke liye hidden layer use hoti hai.
+
+English:
+
+Hidden layers are used to solve complex non-linear problems.
+
+Q4. What is sigmoid function?
+Hinglish:
+
+Sigmoid output ko 0 aur 1 ke bich convert karta hai.
+
+English:
+
+Sigmoid converts output between 0 and 1.
+
+Q5. What is epoch?
+Hinglish:
+
+Pura dataset ek baar train hona epoch kehlata hai.
+
+English:
+
+One complete training cycle is called an epoch.
+
+Q6. What is learning rate?
+Hinglish:
+
+Learning rate weight update ki speed decide karta hai.
+
+English:
+
+Learning rate determines the speed of weight updates.
+
+Q7. What is error in neural network?
+Hinglish:
+
+Expected aur predicted output ka difference error hota hai.
+
+English:
+
+The difference between expected and predicted output is called error.
+
+Q8. Why XOR cannot be solved by single perceptron?
+Hinglish:
+
+Kyuki XOR non-linearly separable problem hai.
+
+English:
+
+Because XOR is a non-linearly separable problem.
+
+Q9. What is activation function?
+Hinglish:
+
+Activation function neuron ka output decide karta hai.
+
+English:
+
+Activation function decides neuron output.
+
+Q10. What is MSE?
+Hinglish:
+
+MSE average squared error hota hai.
+
+English:
+
+MSE is the average squared error.'''                                                                                 10.
+
+'''# ==========================================================
+#               HOPFIELD NETWORK
+# ==========================================================
+
+# Hopfield Network ek recurrent neural network hai
+
+# Iska use:
+# Patterns ko memory me store karna
+# aur noisy input se original pattern recall karna
+
+# Ye associative memory network hai
+
+# Yaha hum:
+# 4 vectors memory me store karenge
+# aur ek test pattern recover karenge
+
+
+# ==========================================================
+#               IMPORT NUMPY
+# ==========================================================
+
+# NumPy matrix operations aur arrays ke liye use hota hai
+
+import numpy as np
+
+
+# ==========================================================
+#               STORED PATTERNS
+# ==========================================================
+
+# pat matrix me 4 patterns store kiye gaye hai
+
+# Har row ek pattern represent karti hai
+
+# Hopfield network bipolar values use karta hai:
+# 1 and -1
+
+pat = np.array([
+
+    [1,1,-1,-1],
+
+    [1,-1,-1,1],
+
+    [-1,-1,1,1],
+
+    [-1,-1,-1,1]
+
+])
+
+
+# ==========================================================
+#               NUMBER OF NEURONS
+# ==========================================================
+
+# pat.shape[1]
+# Matrix ke columns count karega
+
+# Har pattern me 4 values hai
+# Isliye total neurons = 4
+
+n = pat.shape[1]
+
+
+# ==========================================================
+#               TRAINING FUNCTION
+# ==========================================================
+
+# training() function weight matrix create karega
+
+def training():
+
+
+    # ======================================================
+    #           INITIAL WEIGHT MATRIX
+    # ======================================================
+
+    # zeros((n,n))
+    # n×n size ki matrix banegi
+
+    # Initially sab values 0 hongi
+
+    W = np.zeros((n, n))
+
+
+    # Initial weight matrix print
+
+    print("Weight matrix before removing diagonal:")
+
+    print(W)
+
+
+    # ======================================================
+    #               HEBBIAN LEARNING
+    # ======================================================
+
+    # pat.T
+    # Transpose matrix
+
+    # Rows aur columns interchange honge
+
+    # np.dot(pat.T, pat)
+    # Matrix multiplication
+
+    # Ye Hopfield weight matrix calculate karega
+
+    # Hebbian learning rule use ho raha hai
+
+    W = np.dot(pat.T, pat)
+
+
+    # ======================================================
+    #           REMOVE SELF CONNECTIONS
+    # ======================================================
+
+    # Hopfield network me neuron khud se connected nahi hota
+
+    # Diagonal values 0 set karenge
+
+    np.fill_diagonal(W, 0)
+
+
+    # Final weight matrix print
+
+    print("\nWeight matrix after removing diagonal:")
+
+    print(W)
+
+
+    # Weight matrix return karega
+
+    return W
+
+
+# ==========================================================
+#               SIGN ACTIVATION FUNCTION
+# ==========================================================
+
+# sign() activation function define kar rahe hai
+
+# Positive values → 1
+# Negative values → -1
+
+def sign(x):
+
+
+    # np.where(condition,true,false)
+
+    return np.where(x >= 0, 1, -1)
+
+
+# ==========================================================
+#               TEST PATTERN
+# ==========================================================
+
+# Test pattern network ko diya jayega
+
+# Ye stored pattern ke similar hai
+
+test = np.array([1, 1, -1, -1])
+
+
+# ==========================================================
+#               RECALL FUNCTION
+# ==========================================================
+
+# recall() function noisy/test pattern se
+# original pattern recover karega
+
+def recall(W, test):
+
+
+    # ======================================================
+    #               NETWORK CALCULATION
+    # ======================================================
+
+    # W × test
+
+    # Weighted sum calculate karega
+
+    # sign() final bipolar output dega
+
+    x = sign(np.dot(W, test))
+
+
+    # Final recovered pattern return karega
+
+    return x
+
+
+# ==========================================================
+#               TRAIN NETWORK
+# ==========================================================
+
+# training() function call kar rahe hai
+
+W = training()
+
+
+# ==========================================================
+#               TEST INPUT
+# ==========================================================
+
+test = np.array([1, 1, -1, -1])
+
+
+# Test pattern print
+
+print("\nTest Pattern:")
+
+print(test)
+
+
+# ==========================================================
+#               RECALL PATTERN
+# ==========================================================
+
+# recall() function use karke pattern recover karenge
+
+output = recall(W, test)
+
+
+# ==========================================================
+#               DISPLAY OUTPUT
+# ==========================================================
+
+print("\nRecovered Pattern:")
+
+print(output)
+
+
+Simple Theory
+What is Hopfield Network?
+
+Hopfield Network ek recurrent neural network hai jo:
+
+Patterns ko memory me store karta hai
+Noisy input se original pattern recover karta hai
+Hopfield Working
+Stored Patterns
+       ↓
+Weight Matrix Creation
+       ↓
+Test Pattern Input
+       ↓
+Activation Function
+       ↓
+Recovered Pattern
+Hebbian Learning Formula
+
+W=P
+T
+P
+
+Activation Function
+
+y={
+1,
+−1,
+	​
+
+x≥0
+x<0
+	​
+
+
+Important Concepts
+Term	Meaning
+Associative Memory	Stored pattern recall
+Bipolar Values	+1 and -1
+Weight Matrix	Stored memory
+Recurrent Network	Feedback connections
+Why Diagonal Values are Zero?
+
+Neuron ko khud se connect nahi karna chahiye.
+
+Isliye:
+
+np.fill_diagonal(W,0)
+Expected Output
+Recovered Pattern:
+[ 1  1 -1 -1 ]
+10 Most Probable Viva Questions with Answers
+Q1. What is Hopfield Network?
+Hinglish:
+
+Hopfield ek recurrent associative memory network hai.
+
+English:
+
+Hopfield is a recurrent associative memory network.
+
+Q2. What is the use of Hopfield Network?
+Hinglish:
+
+Pattern store aur recall karne ke liye use hota hai.
+
+English:
+
+It is used for storing and recalling patterns.
+
+Q3. What type of network is Hopfield?
+Hinglish:
+
+Ye recurrent neural network hai.
+
+English:
+
+It is a recurrent neural network.
+
+Q4. Why bipolar values are used?
+Hinglish:
+
+Stable memory representation ke liye bipolar values use hoti hai.
+
+English:
+
+Bipolar values are used for stable memory representation.
+
+Q5. What is associative memory?
+Hinglish:
+
+Input se related stored pattern recall karna associative memory hai.
+
+English:
+
+Recalling stored patterns from related input is associative memory.
+
+Q6. Why diagonal elements are zero?
+Hinglish:
+
+Neuron self-connection avoid karne ke liye.
+
+English:
+
+To avoid neuron self-connections.
+
+Q7. What is Hebbian learning?
+Hinglish:
+
+Patterns ko weights me store karne ka learning rule hai.
+
+English:
+
+It is a learning rule for storing patterns into weights.
+
+Q8. What does np.dot() do?
+Hinglish:
+
+Ye matrix multiplication karta hai.
+
+English:
+
+It performs matrix multiplication.
+
+Q9. What is activation function here?
+Hinglish:
+
+Yaha bipolar sign activation function use hua hai.
+
+English:
+
+Bipolar sign activation function is used here.
+
+Q10. What is recall in Hopfield Network?
+Hinglish:
+
+Stored pattern ko retrieve karna recall kehlata hai.
+
+English:
+
+Retrieving a stored pattern is called recall.
+
+'''                                                                             11.'''# ==========================================================
+#   LOGISTIC REGRESSION USING TENSORFLOW
+# ==========================================================
+
+# Is practical me hum:
+# 1. TensorFlow use karenge
+# 2. Simple Neural Network banayenge
+# 3. Logistic Regression implement karenge
+# 4. Student pass/fail prediction karenge
+
+# Example:
+# Input = Study hours
+# Output = Pass or Fail
+
+# 0 = Fail
+# 1 = Pass
+
+
+# ==========================================================
+#               IMPORT LIBRARIES
+# ==========================================================
+
+# TensorFlow deep learning aur neural network ke liye use hota hai
+
+import tensorflow as tf
+
+
+# NumPy arrays aur mathematical operations ke liye use hota hai
+
+import numpy as np
+
+
+# ==========================================================
+#               INPUT DATA
+# ==========================================================
+
+# x = study hours
+
+# Example:
+# 1 hour
+# 2 hours
+# ...
+# 9 hours
+
+x = np.array([1,2,3,4,5,6,7,8,9])
+
+
+# ==========================================================
+#               OUTPUT DATA
+# ==========================================================
+
+# y = target output
+
+# 0 = Fail
+# 1 = Pass
+
+# Example:
+# 1-4 hours → Fail
+# 5-9 hours → Pass
+
+y = np.array([
+
+    0,
+
+    0,
+
+    0,
+
+    0,
+
+    1,
+
+    1,
+
+    1,
+
+    1,
+
+    1
+
+])
+
+
+# ==========================================================
+#               MODEL CREATION
+# ==========================================================
+
+# Sequential model:
+# Layer-by-layer neural network
+
+model = tf.keras.Sequential([
+
+
+    # ======================================================
+    #               INPUT LAYER
+    # ======================================================
+
+    # shape=(1,)
+    # Ek input feature hai:
+    # Study hours
+
+    tf.keras.Input(shape=(1,)),
+
+
+    # ======================================================
+    #               DENSE LAYER
+    # ======================================================
+
+    # Dense layer = fully connected layer
+
+    # 1 neuron use kar rahe hai
+
+    # activation='sigmoid'
+    # Output probability dega:
+    # 0 se 1 ke bich
+
+    tf.keras.layers.Dense(
+
+        1,
+
+        activation='sigmoid'
+
+    )
+
+])
+
+
+# ==========================================================
+#               MODEL COMPILE
+# ==========================================================
+
+# compile() model training configuration karta hai
+
+model.compile(
+
+
+    # ======================================================
+    #               OPTIMIZER
+    # ======================================================
+
+    # SGD = Stochastic Gradient Descent
+
+    # Weights update karta hai
+
+    optimizer='sgd',
+
+
+    # ======================================================
+    #               LOSS FUNCTION
+    # ======================================================
+
+    # Binary classification ke liye use hota hai
+
+    # Pass/Fail jaise problems me useful
+
+    loss='binary_crossentropy',
+
+
+    # ======================================================
+    #               METRICS
+    # ======================================================
+
+    # accuracy calculate karega
+
+    metrics=['accuracy']
+
+)
+
+
+# ==========================================================
+#               MODEL TRAINING
+# ==========================================================
+
+# fit() model training start karta hai
+
+model.fit(
+
+
+    # Input data
+
+    x,
+
+
+    # Target output
+
+    y,
+
+
+    # epochs=2000
+    # Dataset 2000 baar train hoga
+
+    epochs=2000,
+
+
+    # verbose=0
+    # Training progress hide karega
+
+    verbose=0
+
+)
+
+
+# ==========================================================
+#               PREDICTIONS
+# ==========================================================
+
+# predict() unseen data ka output predict karta hai
+
+
+# ==========================================================
+#               PREDICT FOR 5 HOURS
+# ==========================================================
+
+# [[5]]
+# 5 study hours
+
+pred_5 = model.predict(np.array([[5]]))
+
+
+# ==========================================================
+#               PREDICT FOR 3 HOURS
+# ==========================================================
+
+pred_3 = model.predict(np.array([[3]]))
+
+
+# ==========================================================
+#               PREDICT FOR 9 HOURS
+# ==========================================================
+
+pred_9 = model.predict(np.array([[9]]))
+
+
+# ==========================================================
+#               PREDICT FOR 0 HOURS
+# ==========================================================
+
+pred_0 = model.predict(np.array([[0]]))
+
+
+# ==========================================================
+#               PREDICT FOR 10 HOURS
+# ==========================================================
+
+pred_10 = model.predict(np.array([[10]]))
+
+
+# ==========================================================
+#               RESULT DISPLAY
+# ==========================================================
+
+# ==========================================================
+#               FOR 5 HOURS
+# ==========================================================
+
+print("For 5 Hours")
+
+
+# Probability print
+
+print("Probability:", pred_5[0][0])
+
+
+# Agar probability >= 0.5
+# To Pass
+
+# Warna Fail
+
+print(
+    "Result:",
+    "Pass" if pred_5[0][0] >= 0.5 else "Fail"
+)
+
+
+# ==========================================================
+#               FOR 3 HOURS
+# ==========================================================
+
+print("For 3 Hours")
+
+print("Probability:", pred_3[0][0])
+
+print(
+    "Result:",
+    "Pass" if pred_3[0][0] >= 0.5 else "Fail"
+)
+
+
+# ==========================================================
+#               FOR 9 HOURS
+# ==========================================================
+
+print("For 9 Hours")
+
+print("Probability:", pred_9[0][0])
+
+print(
+    "Result:",
+    "Pass" if pred_9[0][0] >= 0.5 else "Fail"
+)
+
+
+# ==========================================================
+#               FOR 0 HOURS
+# ==========================================================
+
+print("For 0 Hours")
+
+print("Probability:", pred_0[0][0])
+
+print(
+    "Result:",
+    "Pass" if pred_0[0][0] >= 0.5 else "Fail"
+)
+
+
+# ==========================================================
+#               FOR 10 HOURS
+# ==========================================================
+
+print("For 10 Hours")
+
+print("Probability:", pred_10[0][0])
+
+print(
+    "Result:",
+    "Pass" if pred_10[0][0] >= 0.5 else "Fail"
+)
+
+
+
+
+
+
+Simple Theory
+What is Logistic Regression?
+
+Logistic Regression binary classification ke liye use hota hai.
+
+Example:
+
+Pass / Fail
+Yes / No
+True / False
+Logistic Regression Formula
+f(x)=
+1+e
+−x
+1
+	​
+
+TensorFlow Working Flow
+Input Data
+     ↓
+Neural Network
+     ↓
+Sigmoid Activation
+     ↓
+Probability Output
+     ↓
+Pass / Fail Prediction
+Important Concepts
+Term	Meaning
+Epoch	One complete training cycle
+Optimizer	Updates weights
+Sigmoid	Probability function
+Binary Classification	Two classes only
+Dense Layer	Fully connected layer
+Why Sigmoid is Used?
+
+Sigmoid output:
+
+0 to 1 range deta hai
+Probability generate karta hai
+
+Example:
+
+0.2 → Fail
+0.9 → Pass
+Expected Output
+For 5 Hours
+Probability: 0.7
+Result: Pass
+10 Most Probable Viva Questions with Answers
+Q1. What is TensorFlow?
+Hinglish:
+
+TensorFlow deep learning framework hai.
+
+English:
+
+TensorFlow is a deep learning framework.
+
+Q2. What is logistic regression?
+Hinglish:
+
+Logistic regression binary classification algorithm hai.
+
+English:
+
+Logistic regression is a binary classification algorithm.
+
+Q3. Why sigmoid function is used?
+Hinglish:
+
+Sigmoid probability output deta hai.
+
+English:
+
+Sigmoid provides probability output.
+
+Q4. What is binary classification?
+Hinglish:
+
+Jisme sirf 2 classes hoti hai use binary classification kehte hai.
+
+English:
+
+Classification with only 2 classes is called binary classification.
+
+Q5. What is epoch?
+Hinglish:
+
+Pura dataset ek baar train hona epoch hota hai.
+
+English:
+
+One complete training cycle is called an epoch.
+
+Q6. What is optimizer?
+Hinglish:
+
+Optimizer weights update karta hai.
+
+English:
+
+Optimizer updates weights.
+
+Q7. What is SGD?
+Hinglish:
+
+SGD ek optimization algorithm hai.
+
+English:
+
+SGD is an optimization algorithm.
+
+Q8. What is loss function?
+Hinglish:
+
+Loss function error calculate karta hai.
+
+English:
+
+Loss function calculates error.
+
+Q9. Why binary_crossentropy is used?
+Hinglish:
+
+Kyuki ye binary classification problems ke liye suitable hai.
+
+English:
+
+Because it is suitable for binary classification problems.
+
+Q10. What does predict() do?
+Hinglish:
+
+predict() new input ka output predict karta hai.
+
+English:
+
+predict() predicts output for new input data.'''
+
+
+
+12 . 
+'''Fully Explained Code (Line-by-Line with Comments)
+# TensorFlow library import kar rahe hai
+# TensorFlow deep learning aur neural network banane ke liye use hota hai
+import tensorflow as tf
+
+
+# ---------------- LOAD DATASET ----------------
+
+# MNIST dataset load kar rahe hai
+# Isme handwritten digits (0-9) ki images hoti hai
+
+# x_train = training images
+# y_train = training labels
+
+# x_test = testing images
+# y_test = testing labels
+
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
+
+
+# ---------------- PREPROCESSING ----------------
+
+# reshape() use karke images ko CNN format me convert kar rahe hai
+
+# Original shape:
+# (28,28)
+
+# New shape:
+# (28,28,1)
+
+# 1 means grayscale channel
+
+# /255.0 karne se pixel values normalize hoti hai
+# Range 0-255 se convert hokar 0-1 ho jati hai
+# Training fast aur accurate hoti hai
+
+x_train = x_train.reshape(-1, 28, 28, 1) / 255.0
+
+x_test = x_test.reshape(-1, 28, 28, 1) / 255.0
+
+
+# ---------------- MODEL CREATION ----------------
+
+# Sequential model means layer-by-layer neural network
+
+model = tf.keras.Sequential([
+
+
+    # ---------- FIRST CONVOLUTION LAYER ----------
+
+    # Conv2D = convolution layer
+
+    # 32 filters use ho rahe hai
+
+    # 3 means 3x3 kernel/filter size
+
+    # relu activation negative values remove karta hai
+
+    # input_shape = image size
+
+    tf.keras.layers.Conv2D(
+        32,
+        3,
+        activation='relu',
+        input_shape=(28, 28, 1)
+    ),
+
+
+    # ---------- FIRST MAXPOOLING LAYER ----------
+
+    # MaxPooling image size reduce karta hai
+
+    # Important features preserve karta hai
+
+    tf.keras.layers.MaxPooling2D(),
+
+
+    # ---------- SECOND CONVOLUTION LAYER ----------
+
+    # 64 filters use ho rahe hai
+    # Deep features detect karta hai
+
+    tf.keras.layers.Conv2D(
+        64,
+        3,
+        activation='relu'
+    ),
+
+
+    # ---------- SECOND MAXPOOLING ----------
+
+    tf.keras.layers.MaxPooling2D(),
+
+
+    # ---------- FLATTEN LAYER ----------
+
+    # 2D data ko 1D vector me convert karta hai
+
+    tf.keras.layers.Flatten(),
+
+
+    # ---------- DENSE HIDDEN LAYER ----------
+
+    # Fully connected layer
+
+    # 64 neurons use ho rahe hai
+
+    tf.keras.layers.Dense(
+        64,
+        activation='relu'
+    ),
+
+
+    # ---------- OUTPUT LAYER ----------
+
+    # 10 neurons because digits 0-9
+
+    # softmax probability output deta hai
+
+    tf.keras.layers.Dense(
+        10,
+        activation='softmax'
+    )
+
+])
+
+
+# ---------------- COMPILE MODEL ----------------
+
+# optimizer='adam'
+# Weights ko automatically optimize karta hai
+
+# loss function:
+# sparse_categorical_crossentropy
+# Multi-class classification ke liye use hota hai
+
+# metrics=['accuracy']
+# Accuracy calculate karega
+
+model.compile(
+
+    optimizer='adam',
+
+    loss='sparse_categorical_crossentropy',
+
+    metrics=['accuracy']
+
+)
+
+
+# ---------------- TRAIN MODEL ----------------
+
+# model.fit() training start karta hai
+
+# epochs=1 means dataset 1 baar complete train hoga
+
+# validation_data testing ke liye use hota hai
+
+# verbose=0 means progress bar show nahi hoga
+
+history = model.fit(
+
+    x_train,
+    y_train,
+
+    epochs=1,
+
+    validation_data=(x_test, y_test),
+
+    verbose=0
+
+)
+
+
+# ---------------- EVALUATE MODEL ----------------
+
+# Test dataset par model evaluate kar rahe hai
+
+# test_loss = testing error
+
+# test_acc = testing accuracy
+
+test_loss, test_acc = model.evaluate(
+
+    x_test,
+    y_test,
+
+    verbose=0
+
+)
+
+
+# ---------------- OUTPUT DISPLAY ----------------
+
+print("\n" + "="*40)
+
+print("      TRAINING SUMMARY")
+
+print("="*40)
+
+
+# Training accuracy print karega
+
+print(f"Training Accuracy   : {history.history['accuracy'][-1]:.4f}")
+
+
+# Training loss print karega
+
+print(f"Training Loss       : {history.history['loss'][-1]:.4f}")
+
+
+# Validation accuracy print karega
+
+print(f"Validation Accuracy : {history.history['val_accuracy'][-1]:.4f}")
+
+
+# Validation loss print karega
+
+print(f"Validation Loss     : {history.history['val_loss'][-1]:.4f}")
+
+
+print("\n" + "="*40)
+
+print("      TEST RESULTS")
+
+print("="*40)
+
+
+# Final test accuracy
+
+print(f"Test Accuracy       : {test_acc:.4f}")
+
+
+# Final test loss
+
+print(f"Test Loss           : {test_loss:.4f}")
+
+print("="*40)
+Easy Practical Flow
+CNN Working Flow
+Input Image
+   ↓
+Convolution Layer
+   ↓
+ReLU Activation
+   ↓
+MaxPooling
+   ↓
+Convolution
+   ↓
+MaxPooling
+   ↓
+Flatten
+   ↓
+Dense Layer
+   ↓
+Output Layer
+   ↓
+Digit Prediction
+10 Most Probable Viva Questions with Answers
+
+Q1. What is CNN?
+Hinglish:
+CNN ek deep learning algorithm hai jo images ko identify aur classify karta hai.
+English:
+CNN is a deep learning algorithm used for image recognition and classification.
+
+Q2. Why MNIST dataset is used?
+Hinglish:
+MNIST handwritten digit recognition ke liye standard dataset hai.
+English:
+MNIST is a standard dataset used for handwritten digit recognition.
+
+Q3. What is Convolution Layer?
+Hinglish:
+Convolution layer image ke important features detect karta hai.
+English:
+Convolution layer detects important image features.
+
+Q4. What is ReLU activation?
+Hinglish:
+ReLU negative values ko zero bana deta hai aur training fast karta hai.
+English:
+ReLU converts negative values to zero and speeds up training.
+
+Q5. Why MaxPooling is used?
+Hinglish:
+MaxPooling image size reduce karta hai aur important data preserve karta hai.
+English:
+MaxPooling reduces image size while preserving important features.
+
+Q6. What is Flatten layer?
+Hinglish:
+Flatten 2D data ko 1D vector me convert karta hai.
+English:
+Flatten converts 2D data into a 1D vector.
+
+Q7. Why softmax is used in output layer?
+Hinglish:
+Softmax har class ki probability calculate karta hai.
+English:
+Softmax calculates probability for each class.
+
+Q8. What is epoch?
+Hinglish:
+Epoch matlab pura dataset ek baar training me use hona.
+English:
+An epoch means one complete pass of the dataset during training.
+
+Q9. What is optimizer?
+Hinglish:
+Optimizer weights ko improve karta hai taaki accuracy badhe.
+English:
+Optimizer improves weights to increase accuracy.
+
+Q10. What is accuracy?
+Hinglish:
+Accuracy correct predictions ka percentage hota hai.
+English:
+Accuracy is the percentage of correct predictions.'''
+
+
+
+
+13.        
+'''# ==========================================================
+#       CONVOLUTIONAL NEURAL NETWORK (CNN)
+#       FOR IMAGE CLASSIFICATION
+# ==========================================================
+
+# Is practical me hum:
+# 1. MNIST handwritten digit dataset use karenge
+# 2. CNN (ConvNet) model banayenge
+# 3. Base model train karenge
+# 4. Improved model train karenge
+# 5. Hyperparameter tuning use karenge
+# 6. Accuracy aur Loss graphs compare karenge
+
+# Goal:
+# Overfitting aur underfitting reduce karna
+
+
+# ==========================================================
+#               IMPORT TENSORFLOW
+# ==========================================================
+
+# TensorFlow deep learning framework hai
+
+import tensorflow as tf
+
+
+# ==========================================================
+#               IMPORT LAYERS AND MODELS
+# ==========================================================
+
+# layers:
+# CNN layers use karne ke liye
+
+# models:
+# Neural network create karne ke liye
+
+from tensorflow.keras import layers, models
+
+
+# ==========================================================
+#               IMPORT MATPLOTLIB
+# ==========================================================
+
+# Graph plotting ke liye
+
+import matplotlib.pyplot as mp
+
+
+# ==========================================================
+#               LOAD DATASET
+# ==========================================================
+
+# MNIST handwritten digit dataset load kar rahe hai
+
+# x_train = training images
+# y_train = training labels
+
+# x_test = testing images
+# y_test = testing labels
+
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
+
+
+# ==========================================================
+#               NORMALIZATION
+# ==========================================================
+
+# Pixel values:
+# 0 to 255
+
+# /255.0 karne se values:
+# 0 to 1 range me convert ho jati hai
+
+# Isse training fast aur stable hoti hai
+
+x_train = x_train / 255.0
+
+x_test = x_test / 255.0
+
+
+# ==========================================================
+#               RESHAPE DATA
+# ==========================================================
+
+# CNN ko 4D input chahiye
+
+# reshape format:
+# (samples,height,width,channels)
+
+# 1 means grayscale image
+
+x_train = x_train.reshape(-1,28,28,1)
+
+x_test = x_test.reshape(-1,28,28,1)
+
+
+# ==========================================================
+#               BASE MODEL
+# ==========================================================
+
+# Sequential model:
+# Layer-by-layer network
+
+model1 = models.Sequential([
+
+
+    # ======================================================
+    #           FIRST CONVOLUTION LAYER
+    # ======================================================
+
+    # Conv2D:
+    # Feature extraction karta hai
+
+    # 32 filters
+
+    # (3,3) kernel size
+
+    # relu activation use kar rahe hai
+
+    # input_shape:
+    # 28x28 grayscale image
+
+    layers.Conv2D(
+
+        32,
+
+        (3,3),
+
+        activation='relu',
+
+        input_shape=(28,28,1)
+
+    ),
+
+
+    # ======================================================
+    #               MAXPOOLING LAYER
+    # ======================================================
+
+    # Image size reduce karta hai
+
+    # Important features preserve karta hai
+
+    layers.MaxPooling2D((2,2)),
+
+
+    # ======================================================
+    #               FLATTEN LAYER
+    # ======================================================
+
+    # 2D feature maps ko 1D vector me convert karta hai
+
+    layers.Flatten(),
+
+
+    # ======================================================
+    #               DENSE LAYER
+    # ======================================================
+
+    # Fully connected hidden layer
+
+    # 64 neurons
+
+    layers.Dense(
+
+        64,
+
+        activation='relu'
+
+    ),
+
+
+    # ======================================================
+    #               OUTPUT LAYER
+    # ======================================================
+
+    # 10 neurons:
+    # Digits 0-9
+
+    # softmax probability output deta hai
+
+    layers.Dense(
+
+        10,
+
+        activation='softmax'
+
+    )
+
+])
+
+
+# ==========================================================
+#               COMPILE BASE MODEL
+# ==========================================================
+
+model1.compile(
+
+
+    # SGD optimizer
+
+    optimizer='sgd',
+
+
+    # Multi-class classification loss function
+
+    loss='sparse_categorical_crossentropy',
+
+
+    # Accuracy calculate karega
+
+    metrics=['accuracy']
+
+)
+
+
+# ==========================================================
+#               TRAIN BASE MODEL
+# ==========================================================
+
+history1 = model1.fit(
+
+    x_train,
+
+    y_train,
+
+
+    # Total 10 epochs
+
+    epochs=10,
+
+
+    # Validation/testing data
+
+    validation_data=(x_test,y_test)
+
+)
+
+
+# ==========================================================
+#               IMPROVED MODEL
+# ==========================================================
+
+# Is model me:
+# Extra Conv layer
+# Dropout layer
+# Better optimizer
+
+model2 = models.Sequential([
+
+
+    # First Conv layer
+
+    layers.Conv2D(
+
+        32,
+
+        (3,3),
+
+        activation='relu',
+
+        input_shape=(28,28,1)
+
+    ),
+
+
+    # First MaxPooling
+
+    layers.MaxPooling2D((2,2)),
+
+
+    # ======================================================
+    #           SECOND CONVOLUTION LAYER
+    # ======================================================
+
+    # More deep features detect karega
+
+    layers.Conv2D(
+
+        64,
+
+        (3,3),
+
+        activation='relu'
+
+    ),
+
+
+    # Second MaxPooling
+
+    layers.MaxPooling2D((2,2)),
+
+
+    # Flatten layer
+
+    layers.Flatten(),
+
+
+    # Hidden layer
+
+    layers.Dense(
+
+        64,
+
+        activation='relu'
+
+    ),
+
+
+    # ======================================================
+    #               DROPOUT LAYER
+    # ======================================================
+
+    # Overfitting reduce karta hai
+
+    # 30% neurons temporarily disable karega
+
+    layers.Dropout(0.3),
+
+
+    # Output layer
+
+    layers.Dense(
+
+        10,
+
+        activation='softmax'
+
+    )
+
+])
+
+
+# ==========================================================
+#               COMPILE IMPROVED MODEL
+# ==========================================================
+
+model2.compile(
+
+
+    # Adam optimizer:
+    # Faster aur better training
+
+    optimizer='adam',
+
+
+    loss='sparse_categorical_crossentropy',
+
+
+    metrics=['accuracy']
+
+)
+
+
+# ==========================================================
+#               TRAIN IMPROVED MODEL
+# ==========================================================
+
+history2 = model2.fit(
+
+    x_train,
+
+    y_train,
+
+    epochs=10,
+
+    validation_data=(x_test,y_test)
+
+)
+
+
+# ==========================================================
+#               ACCURACY GRAPH
+# ==========================================================
+
+# Figure size
+
+mp.figure(figsize=(6,6))
+
+
+# Base model validation accuracy graph
+
+mp.plot(
+
+    history1.history['val_accuracy'],
+
+    label='Base Model Accuracy'
+
+)
+
+
+# Improved model accuracy graph
+
+mp.plot(
+
+    history2.history['val_accuracy'],
+
+    label='Improved Model Accuracy'
+
+)
+
+
+# Graph title
+
+mp.title("Accuracy Comparison")
+
+
+# X-axis label
+
+mp.xlabel("Epochs")
+
+
+# Y-axis label
+
+mp.ylabel("Accuracy")
+
+
+# Legend display
+
+mp.legend()
+
+
+# ==========================================================
+#               LOSS GRAPH
+# ==========================================================
+
+mp.figure(figsize=(6,6))
+
+
+# Base model loss graph
+
+mp.plot(
+
+    history1.history['val_loss'],
+
+    label='Base Model Loss'
+
+)
+
+
+# Improved model loss graph
+
+mp.plot(
+
+    history2.history['val_loss'],
+
+    label='Improved Model Loss'
+
+)
+
+
+# Graph title
+
+mp.title("Loss Comparison")
+
+
+# Axis labels
+
+mp.xlabel("Epochs")
+
+mp.ylabel("Loss")
+
+
+# Legend display
+
+mp.legend()
+
+
+# ==========================================================
+#               MODEL EVALUATION
+# ==========================================================
+
+# Base model evaluation
+
+loss1, acc1 = model1.evaluate(x_test,y_test)
+
+
+# Improved model evaluation
+
+loss2, acc2 = model2.evaluate(x_test,y_test)
+
+
+# ==========================================================
+#               DISPLAY ACCURACY
+# ==========================================================
+
+print("Base Model Accuracy:", acc1)
+
+print("Improved Model Accuracy:", acc2)
+
+
+# ==========================================================
+#               SHOW GRAPHS
+# ==========================================================
+
+mp.show()
+
+
+
+Simple Theory
+What is CNN?
+
+CNN (Convolutional Neural Network) image processing aur image classification ke liye use hota hai.
+
+CNN Architecture
+Input Image
+      ↓
+Convolution Layer
+      ↓
+ReLU Activation
+      ↓
+MaxPooling
+      ↓
+Flatten
+      ↓
+Dense Layer
+      ↓
+Output Layer
+Hyperparameter Tuning Used
+Technique	Purpose
+Adam Optimizer	Faster learning
+Extra Conv Layer	Better feature extraction
+Dropout	Reduce overfitting
+MaxPooling	Reduce image size
+Convolution Formula
+
+FeatureMap=Input∗Kernel
+
+Softmax Formula
+
+P(y
+i
+	​
+
+)=
+∑e
+z
+j
+	​
+
+e
+z
+i
+	​
+
+	​
+
+
+Overfitting vs Underfitting
+Problem	Meaning
+Overfitting	Model training data hi yaad kar leta hai
+Underfitting	Model properly learn nahi karta
+Why Dropout is Used?
+
+Dropout:
+
+Random neurons disable karta hai
+Overfitting reduce karta hai
+Generalization improve karta hai
+Important Concepts
+Term	Meaning
+Epoch	One full training cycle
+Conv2D	Feature extraction layer
+MaxPooling	Size reduction
+Flatten	2D → 1D conversion
+Dense Layer	Fully connected layer
+10 Most Probable Viva Questions with Answers
+Q1. What is CNN?
+Hinglish:
+
+CNN image classification ke liye use hone wala deep learning model hai.
+
+English:
+
+CNN is a deep learning model used for image classification.
+
+Q2. What is Conv2D layer?
+Hinglish:
+
+Conv2D image se important features extract karta hai.
+
+English:
+
+Conv2D extracts important features from images.
+
+Q3. Why MaxPooling is used?
+Hinglish:
+
+MaxPooling image size reduce karta hai.
+
+English:
+
+MaxPooling reduces image size.
+
+Q4. What is Dropout layer?
+Hinglish:
+
+Dropout overfitting reduce karta hai.
+
+English:
+
+Dropout reduces overfitting.
+
+Q5. What is softmax?
+Hinglish:
+
+Softmax probability output deta hai.
+
+English:
+
+Softmax provides probability output.
+
+Q6. What is overfitting?
+Hinglish:
+
+Model training data ko yaad kar leta hai ise overfitting kehte hai.
+
+English:
+
+When a model memorizes training data, it is called overfitting.
+
+Q7. What is underfitting?
+Hinglish:
+
+Model properly learn nahi karta ise underfitting kehte hai.
+
+English:
+
+When a model fails to learn properly, it is called underfitting.
+
+Q8. Why normalization is used?
+Hinglish:
+
+Training fast aur stable banane ke liye.
+
+English:
+
+To make training faster and more stable.
+
+Q9. What is Adam optimizer?
+Hinglish:
+
+Adam fast aur efficient optimizer hai.
+
+English:
+
+Adam is a fast and efficient optimizer.
+
+Q10. Why graphs are used here?
+Hinglish:
+
+Accuracy aur loss compare karne ke liye graphs use hote hai.
+
+English:
+
+Graphs are used to compare accuracy and loss.'''
